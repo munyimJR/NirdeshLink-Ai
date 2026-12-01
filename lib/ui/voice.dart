@@ -106,7 +106,11 @@ class _VoiceInputState extends State<VoiceInput> {
           bytes.takeBytes(),
           app.lang,
         );
-        if (mounted) widget.onTranscript(transcript);
+        if (mounted && transcript.trim().isEmpty) {
+          error = l.noSpeech;
+        } else if (mounted) {
+          widget.onTranscript(transcript);
+        }
       }
       if (failed && mounted) error = l.unavailable;
     } catch (_) {
@@ -141,7 +145,7 @@ class _VoiceInputState extends State<VoiceInput> {
             padding: const EdgeInsets.all(22),
             decoration: const BoxDecoration(
               shape: BoxShape.circle,
-              color: Color(0xffcdeee2),
+              color: Color(0xffc4f0da),
             ),
             child: Icon(
               phase == 'recording' ? Icons.graphic_eq : Icons.mic_none,
@@ -189,7 +193,6 @@ class _VoiceInputState extends State<VoiceInput> {
           ),
         ],
       ),
-      color: mint,
     );
   }
 }

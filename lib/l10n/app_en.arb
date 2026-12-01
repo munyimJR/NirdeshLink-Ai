@@ -98,5 +98,18 @@
   "noService": "Service not found",
   "speechTrial": "Local speech trial · Check the transcript carefully, especially for Bangla or mixed speech.",
   "voiceUnavailable": "Recording requires a connected speech service. You can still type a question.",
-  "chatCleared": "Conversation cleared"
+  "chatCleared": "Conversation cleared",
+  "stepsCount": "steps",
+  "stepLabel": "Step",
+  "visualGuide": "Step by step with screenshots",
+  "noVisual": "A screenshot guide is not available for this service yet.",
+  "next": "Next",
+  "previous": "Previous",
+  "capturedOn": "Screenshot taken from the official site",
+  "screenshotNote": "Official sites change. If your screen differs, follow the official page.",
+  "openPage": "Open official page",
+  "zoomHint": "Tap the picture to enlarge it.",
+  "suggestNid": "What documents do I need to correct my NID?",
+  "suggestLand": "How long does land mutation take?",
+  "noSpeech": "No speech was heard. Check the microphone and try again."
 }

@@ -64,17 +64,40 @@ const glossary = [
   ["district", "jela", "জেলা"],
   ["police", "thana", "থানা"],
   ["address", "thikana", "ঠিকানা"],
+  ["correct", "correction", "songshodhon", "shongshodhon", "vul", "সংশোধন", "ভুল"],
+  ["document", "documents", "kagoj", "কাগজ", "দলিল"],
+  ["register", "registration", "nibondhon", "নিবন্ধন", "রেজিস্ট্র"],
+  ["licence", "license", "লাইসেন্স"],
+  ["mutation", "namjari", "মিউটেশন", "নামজারি"],
+  ["father", "baba", "পিতা", "বাবা"],
+  ["name", "নাম"],
+  ["return", "রিটার্ন"],
+  ["fee", "fees", "ফি"],
+  ["time", "days", "সময়", "কার্যদিবস"],
+  ["new", "notun", "নতুন"],
 ];
 export function expand(words: string[]) {
   return [
     ...new Set(
       words.flatMap((word) => [
         word,
+        // Bangla case endings: নামের and নাম refer to the same thing.
+        word.replace(/(?<=.{3})(ের|এর|তে|টি|টা|র|ে)$/u, ""),
         ...(glossary.find((g) => g.some((w) => word.startsWith(w))) ?? []),
       ]),
     ),
   ];
 }
+// Questions often name the kind of section they need without using its words.
+const intents: [RegExp, string][] = [
+  [/\b(start|apply|how do i|how to|shuru|abedon)\b|শুরু|আবেদন কর|কীভাবে|কিভাবে/iu, "steps"],
+  [/\b(documents?|papers|kagoj)\b|কাগজ|দলিল/iu, "documents"],
+  [/\b(how long|time|days|koto din)\b|কত দিন|কতদিন|সময়/iu, "collection"],
+  [/\b(fees?|costs?)\b|ফি|খরচ/iu, "fees"],
+  [/\bwhat is\b|কী এই|কি এই/iu, "overview"],
+];
+export const wantedSection = (question: string) =>
+  intents.find(([pattern]) => pattern.test(question))?.[1];
 export const abstain = (bn: boolean) =>
   bn
     ? "এই প্রশ্নের উত্তর দেওয়ার মতো পর্যালোচিত সরকারি তথ্য পাওয়া যায়নি। সংশ্লিষ্ট সরকারি পোর্টাল দেখুন।"
@@ -176,12 +199,15 @@ export async function answer(
       service,
     ]);
   });
+  const section = wantedSection(input.question);
   const rank = (wanted: string[]) =>
     rows
-      .map((r) => ({
-        r,
-        score: wanted.filter((t) => r.body.toLowerCase().includes(t)).length,
-      }))
+      .map((r) => {
+        const words = wanted.filter((t) =>
+          r.body.toLowerCase().includes(t),
+        ).length;
+        return { r, score: words + (r.section === section ? 3 : 0) };
+      })
       .sort((a, b) => b.score - a.score);
   let ranked = rank(expand(query));
   // A short follow-up ("and then?") shares no words with the passage it is
@@ -190,7 +216,11 @@ export async function answer(
     const previous = input.history.filter((m) => m.role === "user").at(-1);
     if (previous) ranked = rank(expand(terms(previous.text)));
   }
-  const evidence = ranked
+  // The model only sees a few passages, so offer those in the answer language.
+  const inLanguage = ranked.filter(
+    (x) => /[\u0980-\u09ff]/.test(x.r.body) === bn,
+  );
+  const evidence = (inLanguage.length ? inLanguage : ranked)
     .filter((x) => x.score > 0 || vector)
     .slice(0, 6)
     .map((x) => ({ ...x.r, body: x.r.body.slice(0, 6500) }));

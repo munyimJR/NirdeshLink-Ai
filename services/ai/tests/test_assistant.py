@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 from nirdesh.app import app
 from nirdesh.assistant import Question, development_answer, grounded_answer
+from nirdesh.local_speech import readable
 from nirdesh.providers import decode_pcm
 from nirdesh.selection import select_reviewed
 
@@ -161,3 +162,11 @@ def test_selection_abstains_without_the_required_section(question):
     )
     result = asyncio.run(select_reviewed(q, Eager()))
     assert result["status"] == "insufficient"
+
+
+def test_unrelated_script_is_not_returned_as_speech():
+    assert readable("Where do I start?") == "Where do I start?"
+    assert readable("কোথা থেকে শুরু করব?")
+    assert readable("វ្រ្រ") == ""
+    assert readable("...") == ""
+

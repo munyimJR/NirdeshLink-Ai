@@ -124,16 +124,25 @@ class _AssistantPageState extends State<AssistantPage> {
             children: [
               const Icon(Icons.forum_outlined, size: 34, color: teal),
               Heading(l.welcomeChat),
-              ActionChip(
-                label: Text(service == null ? l.suggestPassport : l.suggest),
-                onPressed: () {
-                  input.text = service == null ? l.suggestPassport : l.suggest;
-                  send();
-                },
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final suggestion
+                      in service == null
+                          ? [l.suggestPassport, l.suggestNid, l.suggestLand]
+                          : [l.suggest])
+                    ActionChip(
+                      label: Text(suggestion),
+                      onPressed: () {
+                        input.text = suggestion;
+                        send();
+                      },
+                    ),
+                ],
               ),
             ],
           ),
-          color: mint,
         ),
       for (final item in items)
         Padding(
@@ -177,9 +186,7 @@ class _AssistantPageState extends State<AssistantPage> {
                   ReadAloud(item['text'], item['language'] ?? a.lang),
               ],
             ),
-            color: item['role'] == 'user'
-                ? const Color(0xffeaf2fa)
-                : Colors.white,
+            color: item['role'] == 'user' ? const Color(0xffd5f2e3) : null,
           ),
         ),
       if (items.isNotEmpty)

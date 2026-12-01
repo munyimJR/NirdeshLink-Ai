@@ -32,6 +32,9 @@ if(process.env.LLM_MODEL==="nirdesh-local"&&process.env.PROVIDER_BASE_URL==="htt
  if(!existsSync(exe)||!existsSync(model))throw Error("Set LLAMA_SERVER and LLAMA_MODEL to the local runner and GGUF file.");
  start(exe,["--model",model,"--alias","nirdesh-local","--host","127.0.0.1","--port","8085","--threads","4","--ctx-size","4096","--parallel","1","--log-disable"]);
 }
+// Prefer the larger speech model when it has been downloaded.
+const better=resolve(root,"build/whisper-small");
+if(process.env.WHISPER_MODEL_DIR&&existsSync(resolve(better,"model.bin")))process.env.WHISPER_MODEL_DIR=better;
 start(python,["-m","uvicorn","nirdesh.app:app","--host","127.0.0.1","--port","8000","--no-access-log"],resolve(root,"services/ai"));
 start(process.execPath,["services/api/dist/start.js"]);
 site(8181,"build/web");site(5173,"apps/admin/dist");

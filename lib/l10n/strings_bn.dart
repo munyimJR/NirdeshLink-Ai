@@ -316,4 +316,45 @@ class StringsBn extends Strings {
 
   @override
   String get chatCleared => 'কথোপকথন মুছে ফেলা হয়েছে';
+
+  @override
+  String get stepsCount => 'টি ধাপ';
+
+  @override
+  String get stepLabel => 'ধাপ';
+
+  @override
+  String get visualGuide => 'স্ক্রিনশটসহ ধাপে ধাপে';
+
+  @override
+  String get noVisual => 'এই সেবার স্ক্রিনশট নির্দেশিকা এখনও নেই।';
+
+  @override
+  String get next => 'পরবর্তী';
+
+  @override
+  String get previous => 'আগের';
+
+  @override
+  String get capturedOn => 'সরকারি সাইট থেকে স্ক্রিনশট নেওয়া';
+
+  @override
+  String get screenshotNote =>
+      'সরকারি সাইট বদলাতে পারে। আপনার স্ক্রিন ভিন্ন হলে সরকারি পাতার নির্দেশনা অনুসরণ করুন।';
+
+  @override
+  String get openPage => 'সরকারি পাতা খুলুন';
+
+  @override
+  String get zoomHint => 'ছবি বড় করতে চাপ দিন।';
+
+  @override
+  String get suggestNid => 'এনআইডি সংশোধনে কী কী কাগজ লাগবে?';
+
+  @override
+  String get suggestLand => 'নামজারি করতে কত দিন লাগে?';
+
+  @override
+  String get noSpeech =>
+      'কোনো কথা শোনা যায়নি। মাইক্রোফোন পরীক্ষা করে আবার চেষ্টা করুন।';
 }

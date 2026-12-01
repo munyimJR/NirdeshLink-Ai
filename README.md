@@ -30,6 +30,17 @@ node --env-file=.env scripts/start-local.mjs
 
 Local setup creates unique random editorial and private-service keys on first run. It preserves an existing .env. Database startup creates the schema and inserts six catalogue categories. The explicit seed command stages the official regional-availability guide and one independently produced tutorial. Re-running it is safe for existing submissions.
 
+## Local content
+
+The collected official guides and tutorials are in `database/seed/content.json`. Stage them for review, or publish them to the local database after the project owner agrees.
+
+```powershell
+npm run build -w services/api
+node --env-file=.env scripts/publish-content.mjs
+```
+
+Add `--approve` to publish. Screenshot guides are bundled from `assets/walkthroughs.json` and `assets/steps/`.
+
 ## Run components independently
 
 Run each applicable command in its own terminal from the project root.

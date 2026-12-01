@@ -691,6 +691,84 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Conversation cleared'**
   String get chatCleared;
+
+  /// No description provided for @stepsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'steps'**
+  String get stepsCount;
+
+  /// No description provided for @stepLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Step'**
+  String get stepLabel;
+
+  /// No description provided for @visualGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Step by step with screenshots'**
+  String get visualGuide;
+
+  /// No description provided for @noVisual.
+  ///
+  /// In en, this message translates to:
+  /// **'A screenshot guide is not available for this service yet.'**
+  String get noVisual;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @previous.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get previous;
+
+  /// No description provided for @capturedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Screenshot taken from the official site'**
+  String get capturedOn;
+
+  /// No description provided for @screenshotNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Official sites change. If your screen differs, follow the official page.'**
+  String get screenshotNote;
+
+  /// No description provided for @openPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Open official page'**
+  String get openPage;
+
+  /// No description provided for @zoomHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the picture to enlarge it.'**
+  String get zoomHint;
+
+  /// No description provided for @suggestNid.
+  ///
+  /// In en, this message translates to:
+  /// **'What documents do I need to correct my NID?'**
+  String get suggestNid;
+
+  /// No description provided for @suggestLand.
+  ///
+  /// In en, this message translates to:
+  /// **'How long does land mutation take?'**
+  String get suggestLand;
+
+  /// No description provided for @noSpeech.
+  ///
+  /// In en, this message translates to:
+  /// **'No speech was heard. Check the microphone and try again.'**
+  String get noSpeech;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {
