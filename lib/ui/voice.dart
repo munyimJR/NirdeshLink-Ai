@@ -47,8 +47,10 @@ class _VoiceInputState extends State<VoiceInput> {
       phase = 'starting';
       error = '';
     });
+    var permitted = false;
     try {
-      if (!await recorder.hasPermission()) throw StateError('permission');
+      permitted = await recorder.hasPermission();
+      if (!permitted) throw StateError('permission');
       if (!mounted) return;
       bytes = BytesBuilder();
       streamDone = Completer<void>();
@@ -81,7 +83,7 @@ class _VoiceInputState extends State<VoiceInput> {
     } catch (_) {
       if (mounted) {
         setState(() {
-          error = l.denied;
+          error = permitted ? l.unavailable : l.denied;
           phase = 'ready';
         });
       }
@@ -91,6 +93,7 @@ class _VoiceInputState extends State<VoiceInput> {
   Future<void> finish({bool discard = false, bool failed = false}) async {
     if (closing || phase != 'recording') return;
     closing = true;
+    error = '';
     timer?.cancel();
     final app = context.app, l = context.l;
     setState(() => phase = discard ? 'starting' : 'transcribing');
@@ -147,20 +150,21 @@ class _VoiceInputState extends State<VoiceInput> {
             ),
           ),
           Heading(l.speakTitle),
-          if (!c.app.offline && c.app.voiceMode != 'unconfigured') Semantics(
-            liveRegion: true,
-            child: Text(
-              error.isNotEmpty
-                  ? error
-                  : phase == 'recording'
-                  ? '${l.recording} · ${seconds}s'
-                  : phase == 'transcribing'
-                  ? l.transcribing
-                  : phase == 'starting'
-                  ? l.loading
-                  : l.ready,
+          if (!c.app.offline && c.app.voiceMode != 'unconfigured')
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                error.isNotEmpty
+                    ? error
+                    : phase == 'recording'
+                    ? '${l.recording} · ${seconds}s'
+                    : phase == 'transcribing'
+                    ? l.transcribing
+                    : phase == 'starting'
+                    ? l.loading
+                    : l.ready,
+              ),
             ),
-          ),
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
@@ -190,9 +194,13 @@ class _VoiceInputState extends State<VoiceInput> {
   }
 }
 
+/// Citation markers such as [1] are for reading, not for speech.
+String spokenText(String text) =>
+    text.replaceAll(RegExp(r'\s*\[\d+\]'), '').trim();
+
 class ReadAloud extends StatefulWidget {
-  final String text;
-  const ReadAloud(this.text, {super.key});
+  final String text, language;
+  const ReadAloud(this.text, this.language, {super.key});
   @override
   State<ReadAloud> createState() => _ReadAloudState();
 }
@@ -215,7 +223,10 @@ class _ReadAloudState extends State<ReadAloud> {
       } else if (state == PlayerState.paused) {
         await player!.resume();
       } else {
-        final data = await c.app.api.speak(widget.text, c.app.lang);
+        final data = await c.app.api.speak(
+          spokenText(widget.text),
+          widget.language,
+        );
         if (mounted) {
           await player!.play(BytesSource(data, mimeType: 'audio/mpeg'));
         }

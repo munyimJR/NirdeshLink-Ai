@@ -313,4 +313,7 @@ class StringsBn extends Strings {
   @override
   String get voiceUnavailable =>
       'রেকর্ড করতে স্পিচ সেবার সংযোগ প্রয়োজন। আপনি প্রশ্ন লিখে পাঠাতে পারেন।';
+
+  @override
+  String get chatCleared => 'কথোপকথন মুছে ফেলা হয়েছে';
 }

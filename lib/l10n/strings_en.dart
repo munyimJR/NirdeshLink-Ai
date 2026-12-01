@@ -315,4 +315,7 @@ class StringsEn extends Strings {
   @override
   String get voiceUnavailable =>
       'Recording requires a connected speech service. You can still type a question.';
+
+  @override
+  String get chatCleared => 'Conversation cleared';
 }

@@ -1,6 +1,14 @@
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { canEdit, canPublish, queue } from "./access.mjs";
+import {
+  canEdit,
+  canPublish,
+  queue,
+  latestChecks,
+  needsAttention,
+  published,
+  describeTarget,
+} from "./access.mjs";
 import { RecordForm, type Workspace, type Row } from "./forms";
 import "./style.css";
 
@@ -127,9 +135,7 @@ function App() {
       await refresh();
       setNotice("Decision recorded.");
     });
-  const checks = new Map<string, Row>();
-  for (const ch of ws.checks)
-    if (!checks.has(ch.source_id)) checks.set(ch.source_id, ch);
+  const checks = latestChecks(ws.checks) as Map<string, Row>;
   return (
     <div className="layout">
       <aside>
@@ -199,12 +205,8 @@ function App() {
                 [pending.length, "Awaiting review", "Review queue"],
                 [ws.sources.length, "Official sources", "Sources"],
                 [
-                  ws.checks.filter((c) =>
-                    ["failed", "blocked", "manual_required"].includes(
-                      c.outcome,
-                    ),
-                  ).length,
-                  "Checks needing attention",
+                  needsAttention(ws.checks).length,
+                  "Sources needing attention",
                   "History",
                 ],
               ].map(([n, label, t]) => (
@@ -215,7 +217,7 @@ function App() {
               ))}
             </div>
             <h2>Latest activity</h2>
-            <History rows={ws.events.slice(0, 8)} />
+            <History rows={ws.events.slice(0, 8)} workspace={ws} />
           </>
         )}
         {formOpen && (
@@ -346,6 +348,9 @@ function App() {
                     {r.body_bn}
                   </p>
                 )}
+                {r.entity === "document" && (
+                  <Current row={published(ws, r) as Row | undefined} />
+                )}
                 {canPublish(ws.role) && (
                   <form
                     onSubmit={(e) => {
@@ -378,7 +383,7 @@ function App() {
         {tab === "History" && (
           <>
             <h2>Editorial decisions</h2>
-            <History rows={ws.events} />
+            <History rows={ws.events} workspace={ws} />
             <h2>Source checks</h2>
             {ws.checks.length === 0 ? (
               <p>No checks recorded yet.</p>
@@ -396,7 +401,20 @@ function App() {
     </div>
   );
 }
-function History({ rows }: { rows: Row[] }) {
+function Current({ row }: { row?: Row }) {
+  return row ? (
+    <details>
+      <summary>Compare with the published version this would replace</summary>
+      <p className="body">{row.body_en}</p>
+      <p className="body" lang="bn">
+        {row.body_bn}
+      </p>
+    </details>
+  ) : (
+    <p>No published version exists for this section yet.</p>
+  );
+}
+function History({ rows, workspace }: { rows: Row[]; workspace: Workspace }) {
   return rows.length === 0 ? (
     <article>No activity yet.</article>
   ) : (
@@ -406,6 +424,7 @@ function History({ rows }: { rows: Row[] }) {
           <strong>
             {r.entity} · {r.action}
           </strong>
+          <span>{describeTarget(workspace, r)}</span>
           <span>
             {r.actor} · {new Date(r.at).toLocaleString()}
           </span>

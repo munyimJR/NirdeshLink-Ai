@@ -97,5 +97,6 @@
   "ready": "Ready to listen",
   "noService": "Service not found",
   "speechTrial": "Local speech trial · Check the transcript carefully, especially for Bangla or mixed speech.",
-  "voiceUnavailable": "Recording requires a connected speech service. You can still type a question."
+  "voiceUnavailable": "Recording requires a connected speech service. You can still type a question.",
+  "chatCleared": "Conversation cleared"
 }

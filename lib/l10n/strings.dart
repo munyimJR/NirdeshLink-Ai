@@ -685,6 +685,12 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Recording requires a connected speech service. You can still type a question.'**
   String get voiceUnavailable;
+
+  /// No description provided for @chatCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation cleared'**
+  String get chatCleared;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

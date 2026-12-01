@@ -58,6 +58,8 @@ For a physical phone, point API_BASE_URL at a reachable HTTPS gateway. The local
 | LLM_ANSWER_MODE | `extractive` asks the model to select reviewed wording. The general generation path checks each claim's passage ID and supporting quotation. |
 | EMBEDDING_MODEL, E5_MODEL_DIR | PostgreSQL semantic index model identifier and optional local E5 directory. Set the same identifier for gateway and monitor. Without E5_MODEL_DIR the adapter uses the configured embeddings API. |
 | ASR_MODEL, TTS_MODEL, TTS_VOICE | Hosted transcription and speech synthesis. WHISPER_MODEL_DIR and TTS_BACKEND=espeak enable the offline development alternatives. |
+| MIN_VECTOR_SIMILARITY | Optional PostgreSQL semantic match threshold. Default 0.8. |
+| POSTGRES_PASSWORD, COMPOSE_DATABASE_URL | Required by Docker Compose only. |
 | YOUTUBE_API_KEY | Optional for manual curation. Required for scheduled YouTube availability checks. |
 | VITE_API_BASE_URL, API_BASE_URL | Set gateway origin at build time for admin and Flutter respectively. |
 
@@ -87,8 +89,9 @@ npm run build
 .\.venv\Scripts\ruff check services/ai
 node scripts/browser-check.mjs
 node scripts/model-check.mjs
+node scripts/evaluate-answers.mjs
 ```
 
 Run browser checks with localhost ports 4100, 5173 and 8181 free and Chrome installed. The script uses disposable credentials and an in-memory database. For PostgreSQL, apply the migration files in order. The gateway enables row security on the monitoring snapshot table as part of startup. Embedded PostgreSQL tests exercise schema and vector operations. Production deployment and rollback procedures are in the deployment guide.
 
-[Walkthrough](docs/WALKTHROUGH.md) · [Build status and executed checks](docs/PROGRESS.md) · [Evaluation](docs/RAG_EVALUATION.md) · [Data sources](docs/DATA_SOURCES.md) · [Privacy and security](docs/PRIVACY_AND_SECURITY.md) · [Deployment](docs/DEPLOYMENT.md)
+[Walkthrough](docs/WALKTHROUGH.md) · [Build status and executed checks](docs/PROGRESS.md) · [Evaluation](docs/RAG_EVALUATION.md) · [Data sources](docs/DATA_SOURCES.md) · [Privacy and security](docs/PRIVACY_AND_SECURITY.md) · [Deployment](docs/DEPLOYMENT.md) · [Release checklist](docs/RELEASE_CHECKLIST.md)
