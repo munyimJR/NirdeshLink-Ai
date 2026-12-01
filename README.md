@@ -1,6 +1,66 @@
 # NirdeshLink AI
 
-A Bangla-first, guest-accessible navigator for Bangladesh government services. The Flutter app supports bilingual discovery, local bookmarks, reviewed guides, curated YouTube tutorials, and source-grounded text and voice questions. The React editorial console manages the catalogue and publication workflow.
+**Government services, within reach.** · সরকারি সেবা বুঝুন, সঠিক পথে এগিয়ে যান।
+
+A Bangla-first, guest-accessible navigator for Bangladesh government services. People can find a service, follow screenshot guides, watch tutorials, and ask questions by text or voice. Editors manage the content in a React console.
+
+NirdeshLink AI is an independent guidance tool. It is not a government authority.
+
+## Screenshots
+
+| Home | Services | Profile |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/home.png" alt="Home screen with search, service discovery and voice entry" width="250"> | <img src="docs/screenshots/services.png" alt="Service directory with category filters" width="250"> | <img src="docs/screenshots/profile.png" alt="Profile screen with language and accessibility settings" width="250"> |
+
+| Text assistant | Voice assistant |
+| :---: | :---: |
+| <img src="docs/screenshots/assistant.png" alt="Nirdesh AI text chat" width="250"> | <img src="docs/screenshots/voice.png" alt="Talk to Nirdesh voice screen" width="250"> |
+
+These were taken without a backend connection, so live content shows as unavailable and recording is disabled. See [Start this workspace](#start-this-workspace-on-windows) to connect the app.
+
+## Features
+
+### App
+
+- Bangla and English interface, with guest access and no account needed.
+- Six services: E-Passport, National Identity Card, birth registration, driving licence, tax and e-TIN, and land services.
+- Search in Bangla, English and Banglish, with category filters.
+- Service pages with reviewed guide sections, review date, official source and portal link.
+- Step-by-step screenshot guides for NID, driving licence, tax and land, with the control to tap outlined.
+- Curated YouTube tutorials, labelled official or independent.
+- Saved services and videos stored on the device.
+- Larger text, spoken-answer and update preferences, and clearing of chat history.
+- Browsing of the bundled directory and screenshot guides without a backend.
+
+### Nirdesh AI
+
+- Text questions with follow-ups and cited sources from approved content only.
+- Asks which service is meant, or says the evidence is insufficient and links the official portal.
+- Push-to-talk voice with consent, an editable transcript and read-aloud answers.
+- Long identity numbers, one-time codes and labelled passwords are redacted from typed questions.
+
+### Editorial console
+
+- Manage services, official sources, documents and videos.
+- Review queue with comparison against the published version.
+- Separate admin, editor and reviewer roles, with an audit history.
+- Source monitoring for HTML, PDF and JSON, with human approval before publication.
+
+Birth registration guidance currently covers the Dubai consulate only, and local Bangla speech recognition is unreliable. See [known limitations](docs/RELEASE_CHECKLIST.md).
+
+## Tech stack
+
+| Area | Technology |
+| --- | --- |
+| Mobile and web app | Flutter 3.50, Dart 3.14, go_router, material_ui, http, shared_preferences, url_launcher, record, audioplayers, ARB localisation |
+| Editorial console | React 19, TypeScript 5.9, Vite 6 |
+| API gateway | Node.js 22, Express 5, TypeScript, Zod 4, express-rate-limit, OpenAPI 3.1 |
+| AI service | Python 3.13, FastAPI, Pydantic, HTTPX, Beautiful Soup, pypdf |
+| Database | SQLite for local development, PostgreSQL with pgvector and row-level security for deployment |
+| Local models | llama.cpp with Qwen2.5-1.5B-Instruct, faster-whisper, eSpeak NG, multilingual-e5-small for optional embeddings |
+| Model providers | Any OpenAI-compatible endpoint for chat, embeddings, transcription and speech |
+| Testing | flutter_test, Node test runner, pytest, Ruff, Playwright, PGlite |
+| Deployment | Docker and Docker Compose |
 
 ## Start this workspace on Windows
 
@@ -10,7 +70,7 @@ From the project root, run the following after building the three frontends/serv
 node --env-file=.env scripts/start-local.mjs
 ```
 
-Open the [guest app](http://localhost:8181) or the [editorial console](http://127.0.0.1:5173). Sign in to the console with the ADMIN_KEY in the untracked local .env file. Open Review queue to inspect the two E-Passport candidates. Their publication requires a human decision.
+Open the [guest app](http://localhost:8181) or the [editorial console](http://127.0.0.1:5173). Sign in to the console with the ADMIN_KEY in the untracked local .env file. New submissions wait in the Review queue, and publication requires a human decision.
 
 ## Fresh checkout
 
@@ -80,14 +140,13 @@ The prepared workspace includes a quantized Qwen2.5-1.5B-Instruct model and the 
 
 | Path | Contents |
 | --- | --- |
-| lib/, assets/, test/ | Flutter features, session state, localisation, Bengali fonts, offline directory and widget tests |
+| lib/, assets/, test/ | Flutter features, session state, localisation, Bengali fonts, offline directory, screenshot guides and widget tests |
 | apps/admin/ | React + TypeScript editorial console |
 | services/api/ | Express + TypeScript gateway, OpenAPI contract and database integration tests |
 | services/ai/ | FastAPI inference, speech adapters, extraction, monitoring, evaluations and tests |
-| database/migrations/, database/seed/ | SQLite/PostgreSQL schema, pgvector/RLS migration and unpublished editorial candidates |
+| database/migrations/, database/seed/ | SQLite/PostgreSQL schema, pgvector/RLS migration and editorial content to import |
 | evaluation/ | 108 multilingual benchmark questions and expected evidence |
 | scripts/, docs/ | Local startup, browser/model checks, environment audit, operations and results |
-| Design/ | Original HTML design reference and its three previews |
 
 ## Verification
 

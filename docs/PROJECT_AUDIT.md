@@ -6,6 +6,8 @@ The root is an existing Flutter application with Android, iOS, Linux, macOS, Win
 
 ## Design review
 
+The original brief and the Design folder were removed after the first release work. They remain in Git history at commit `0d10a4c`.
+
 | Reference in Design/ | What it establishes | Implementation consequence |
 | --- | --- | --- |
 | sheba_bd_frontend.html | Six views, five primary destinations, a nested detail view, service search, category chips, and text/voice modes. Breakpoints at 650, 900 and 1150 CSS pixels. | Preserve the navigation hierarchy. Combine search and filters, preserve back navigation and pass the selected service to chat. |
@@ -15,7 +17,7 @@ The root is an existing Flutter application with Android, iOS, Linux, macOS, Win
 
 The reference English switch changes styling and shows a toast. Replies and citations are canned. Unavailable browser recognition can produce a sample transcript. Saved items and tutorial cards are examples. These interactions establish layout only. The six service categories are suitable catalogue entries. Procedures, fees, verification dates and channel classifications require separate evidence and review.
 
-Use NirdeshLink as the wordmark, AI as a small suffix, Nirdesh AI for chat, Talk to Nirdesh for voice and Nirdesh Learn for tutorials. Preserve the original brief, Design folder and platform configuration.
+Use NirdeshLink as the wordmark, AI as a small suffix, Nirdesh AI for chat, Talk to Nirdesh for voice and Nirdesh Learn for tutorials. Preserve the platform configuration.
 
 ## Environment and dependencies
 
