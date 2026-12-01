@@ -23,3 +23,16 @@ Implemented permission-gated push-to-talk, in-memory PCM capture, editable trans
 
 ## Stage 7
 Implemented the curated video workflow, YouTube status checks, local video bookmarks and playback through YouTube. The mission-linked tutorial enters the human review queue.
+
+## Stage 8
+Audited the code against the build prompt and fixed the gaps found.
+
+- Typed questions and history have long numbers, one-time codes and passwords redacted at the gateway.
+- Follow-up questions reuse the previous question for keyword retrieval. Common passport words match across English, Banglish and Bangla.
+- The local model path now declines delivery-guarantee and appointment-slip questions without collection evidence.
+- One failed source or embedding no longer stops a monitoring run.
+- The app shows review status on service pages, a portal button when evidence is insufficient, section locators on citations, a clear-conversation action, and reads answers aloud in their own language without citation markers. Microphone errors are separated from permission denial.
+- The console counts sources by their latest check, names the target of each history entry and compares a pending document with the published version.
+- Completed `.env.example`, corrected web metadata and applied Dart formatting.
+
+Checks run on Windows: `flutter analyze`, `flutter test` (8), `npm test` (8), `npm run build`, `pytest` (13), `ruff`, web build, Android debug APK build, `browser-check.mjs` with and without local voice, `model-check.mjs` and `evaluate-answers.mjs`. All completed successfully. Docker, hosted PostgreSQL, physical devices and iOS were not tested. See RELEASE_CHECKLIST.md for open items.

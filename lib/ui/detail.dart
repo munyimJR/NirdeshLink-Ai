@@ -76,6 +76,19 @@ class _ServiceDetailState extends State<ServiceDetail> {
               s.authority(app.lang),
               style: const TextStyle(color: Colors.white),
             ),
+            // Review status comes from the server, so it is unknown offline.
+            if (!app.offline) ...[
+              const SizedBox(height: 8),
+              Text(
+                s.data['last_reviewed'] == null
+                    ? l.preparing
+                    : '${l.verified} · ${s.data['last_reviewed'].toString().split('T').first}',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
           ],
         ),
       ),

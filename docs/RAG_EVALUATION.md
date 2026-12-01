@@ -21,3 +21,15 @@ Reproduce with `python services/ai/evaluate.py` after installing `requirements-e
 Ran `python services/ai/evaluate_voice.py` against faster-whisper tiny (CPU INT8) and eSpeak NG. Synthesized three short utterances in memory and repeated them with deterministic additive noise. English transcription matched both runs after ignoring case. The two Bangla and two mixed-language runs produced inaccurate Latin-script transcripts. MP3 synthesis returned nonempty audio in both languages. These tests used synthetic speech. They provide no estimate of real-user accuracy or listening quality.
 
 The local voice adapter is a development option. Review and edit every transcript before sending. Evaluate Bangladeshi speakers, code switching, speech in noisy rooms, long utterances, cancellation, microphone permissions and answer pronunciation on Android and iOS before enabling a production provider.
+
+## Complete answers
+
+`node scripts/evaluate-answers.mjs` (add `--model` for the local GGUF) runs the 108 questions through gateway retrieval and the AI service against the single approved passage. Bangla and Banglish questions use the Bangla interface language.
+
+| Mode | Expected status | Answerable with correct citation | Unsupported questions answered |
+| --- | ---: | ---: | ---: |
+| Development adapter | 97 / 108 | 4 / 15 | 0 |
+| Local model before fixes | 100 / 108 | 10 / 15 | 3 |
+| Local model after fixes | 108 / 108 | 15 / 15 | 0 |
+
+The fixes were written after inspecting the failures on this same benchmark, so the last row is not an estimate of accuracy on new questions. With one passage, it mainly tests answer or decline decisions. It does not measure conflicting sources, answer wording or token cost. Median latency was a few milliseconds because most questions are declined without a model call. The 95th percentile was about 4.8 seconds on CPU.

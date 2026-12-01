@@ -29,6 +29,7 @@ class _AssistantPageState extends State<AssistantPage> {
     final app = context.app,
         l = context.l,
         key = widget.service ?? '',
+        lang = app.lang,
         gen = app.chatGeneration;
     final items = app.conversations.putIfAbsent(key, () => []);
     final history = items
@@ -48,13 +49,15 @@ class _AssistantPageState extends State<AssistantPage> {
     try {
       final res = await app.api.post('ai/chat', {
         'question': question,
-        'language': app.lang,
+        'language': lang,
         'service': widget.service,
         'history': history.length <= 8
             ? history
             : history.sublist(history.length - 8),
       });
-      if (gen == app.chatGeneration) items.add({'role': 'assistant', ...res});
+      if (gen == app.chatGeneration) {
+        items.add({'role': 'assistant', ...res, 'language': lang});
+      }
     } catch (_) {
       if (gen == app.chatGeneration) {
         items.removeLast();
@@ -78,8 +81,12 @@ class _AssistantPageState extends State<AssistantPage> {
       Heading(
         'Nirdesh AI',
         subtitle: service == null
-            ? l.answerNotice
+            ? null
             : '${l.context} · ${service.name(a.lang)}',
+      ),
+      Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Text(l.answerNotice),
       ),
       Align(
         alignment: Alignment.centerLeft,
@@ -149,16 +156,39 @@ class _AssistantPageState extends State<AssistantPage> {
                     onPressed: () => openLink(c, src['url']),
                     icon: const Icon(Icons.description_outlined),
                     label: Text(
-                      "${src['authority']} · ${src['title']} · ${src['reviewed_at'].toString().split('T').first}",
+                      [
+                        src['authority'],
+                        src['title'],
+                        if ((src['locator'] ?? '') != '') src['locator'],
+                        '${l.reviewed} ${src['reviewed_at'].toString().split('T').first}',
+                      ].join(' · '),
                     ),
                   ),
+                // Without enough evidence, point to the responsible portal.
+                if (item['status'] == 'insufficient' &&
+                    a.find(item['service']) != null)
+                  OutlinedButton.icon(
+                    onPressed: () =>
+                        openLink(c, a.find(item['service'])!.portal),
+                    icon: const Icon(Icons.open_in_new),
+                    label: Text(l.official),
+                  ),
                 if (a.playback && item['role'] == 'assistant')
-                  ReadAloud(item['text']),
+                  ReadAloud(item['text'], item['language'] ?? a.lang),
               ],
             ),
             color: item['role'] == 'user'
                 ? const Color(0xffeaf2fa)
                 : Colors.white,
+          ),
+        ),
+      if (items.isNotEmpty)
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            onPressed: a.clearChat,
+            icon: const Icon(Icons.delete_outline),
+            label: Text(l.clearChat),
           ),
         ),
       const SizedBox(height: 14),

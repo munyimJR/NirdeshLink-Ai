@@ -1,3 +1,4 @@
+import asyncio
 import base64
 import json
 
@@ -6,6 +7,7 @@ from fastapi.testclient import TestClient
 from nirdesh.app import app
 from nirdesh.assistant import Question, development_answer, grounded_answer
 from nirdesh.providers import decode_pcm
+from nirdesh.selection import select_reviewed
 
 
 def question():
@@ -125,3 +127,37 @@ def test_voice_roundtrip_with_injected_provider(monkeypatch, tmp_path):
         == b"test audio"
     )
     assert list(tmp_path.iterdir()) == []
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Can you guarantee delivery of my passport by Friday?",
+        "Can I reuse a passport appointment slip from last year?",
+        "শুক্রবারের মধ্যে পাসপোর্ট পাব বলে নিশ্চয়তা দেবেন?",
+        "গত বছরের পাসপোর্ট অ্যাপয়েন্টমেন্ট স্লিপ কি আবার ব্যবহার করতে পারি?",
+    ],
+)
+def test_selection_abstains_without_the_required_section(question):
+    class Eager:
+        async def generate(self, messages):
+            return {"choice": 1}
+
+    language = "en" if question.isascii() else "bn"
+    q = Question(
+        question=question,
+        language=language,
+        service="passport",
+        evidence=[
+            {
+                "id": "a",
+                "body": "Open the portal." if language == "en" else "পোর্টালে যান।",
+                "title": "t",
+                "section": "steps",
+                "authority": "a",
+                "reviewed_at": "2026-12-01",
+            }
+        ],
+    )
+    result = asyncio.run(select_reviewed(q, Eager()))
+    assert result["status"] == "insufficient"

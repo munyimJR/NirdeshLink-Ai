@@ -170,10 +170,16 @@ class LanguageToggle extends StatelessWidget {
     ],
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Text(c.app.lang == 'bn' ? 'বাংলা' : 'EN', style: const TextStyle(color: blue, fontWeight: FontWeight.bold)),
-        const Icon(Icons.arrow_drop_down, color: blue, size: 18),
-      ]),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            c.app.lang == 'bn' ? 'বাংলা' : 'EN',
+            style: const TextStyle(color: blue, fontWeight: FontWeight.bold),
+          ),
+          const Icon(Icons.arrow_drop_down, color: blue, size: 18),
+        ],
+      ),
     ),
   );
 }

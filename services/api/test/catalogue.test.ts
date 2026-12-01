@@ -5,6 +5,8 @@ import type { AddressInfo } from "node:net";
 import { openDatabase } from "../src/db.js";
 import { createApp } from "../src/app.js";
 import { contract } from "../src/contract.js";
+import { redact } from "../src/redact.js";
+import { expand, terms } from "../src/rag.js";
 
 test("public discovery and the complete editorial lifecycle", async (t) => {
   const keys = Object.fromEntries(
@@ -223,4 +225,26 @@ test("public operations are documented", () => {
     ],
   );
   assert.ok(c.paths["/admin/review"].post.security);
+});
+test("sensitive numbers and codes are redacted from questions", () => {
+  for (const [input, secret] of [
+    ["My NID is 1990123456789 and it is wrong", "1990123456789"],
+    ["আমার নম্বর ১৯৯০১২৩৪৫৬", "১৯৯০"],
+    ["call 01712-345678", "345678"],
+    ["my OTP is 482913", "482913"],
+    ["otp 4821", "4821"],
+    ["password: hunter22", "hunter22"],
+  ])
+    assert.ok(!redact(input).includes(secret), input);
+  for (const text of [
+    "How do I reset my password?",
+    "Passport fee for 48 pages in 2026",
+    "ই-পাসপোর্টের ফি কত?",
+  ])
+    assert.equal(redact(text), text);
+});
+test("Banglish words also match Bangla and English passages", () => {
+  const words = expand(terms("passport abedon kothay shuru korbo?"));
+  for (const word of ["পাসপোর্ট", "আবেদন", "application", "start"])
+    assert.ok(words.includes(word), word);
 });

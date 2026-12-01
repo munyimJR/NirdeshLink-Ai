@@ -9,7 +9,8 @@ from .providers import LLMProvider
 SECTION_INTENTS = {
     "fees": r"\b(fees?|costs?|price|taka)\b|ফি|কত টাকা|খরচ",
     "documents": r"\b(documents?|papers|kagoj)\b|কাগজপত্র|কী কী নথি",
-    "collection": r"\b(delivery|how long|koto din)\b|কত দিন|কতদিন|ডেলিভারি",
+    "collection": r"\b(delivery|deliver|how long|koto din|guarantee|appointment|slip)\b"
+    r"|কত দিন|কতদিন|ডেলিভারি|নিশ্চয়তা|অ্যাপয়েন্টমেন্ট|স্লিপ",
     "eligibility": r"\b(eligible|eligibility)\b|যোগ্যতা",
 }
 

@@ -1,6 +1,7 @@
 import type { Row, Transaction } from "./db.js";
 import { active, cutoff } from "./content.js";
 import { chatSchema, Problem } from "./validation.js";
+import { redact } from "./redact.js";
 export async function aiCall(
   path: string,
   body: unknown,
@@ -54,6 +55,26 @@ export function terms(text: string) {
     ),
   ];
 }
+// Common words as written in English, Banglish and Bangla. Keyword retrieval
+// uses them to match a question against a passage in another script.
+const glossary = [
+  ["passport", "pasport", "পাসপোর্ট"],
+  ["application", "apply", "abedon", "আবেদন"],
+  ["start", "shuru", "শুরু"],
+  ["district", "jela", "জেলা"],
+  ["police", "thana", "থানা"],
+  ["address", "thikana", "ঠিকানা"],
+];
+export function expand(words: string[]) {
+  return [
+    ...new Set(
+      words.flatMap((word) => [
+        word,
+        ...(glossary.find((g) => g.some((w) => word.startsWith(w))) ?? []),
+      ]),
+    ),
+  ];
+}
 export const abstain = (bn: boolean) =>
   bn
     ? "এই প্রশ্নের উত্তর দেওয়ার মতো পর্যালোচিত সরকারি তথ্য পাওয়া যায়নি। সংশ্লিষ্ট সরকারি পোর্টাল দেখুন।"
@@ -63,7 +84,12 @@ export async function answer(
   body: unknown,
   postgres: boolean,
 ) {
-  const input = chatSchema.parse(body),
+  const parsed = chatSchema.parse(body),
+    input = {
+      ...parsed,
+      question: redact(parsed.question),
+      history: parsed.history.map((m) => ({ ...m, text: redact(m.text) })),
+    },
     bn = input.language === "bn",
     query = terms(input.question);
   const catalogue = await tx((q) => q("SELECT * FROM services"));
@@ -123,7 +149,7 @@ export async function answer(
     " AND s.service=?";
   const rows = await tx(async (q) => {
     if (postgres && vector && model) {
-      const minSimilarity = Number(process.env.MIN_VECTOR_SIMILARITY ?? 0.8);
+      const minSimilarity = Number(process.env.MIN_VECTOR_SIMILARITY || 0.8);
       const semantic = await q(
         base +
           " AND c.embedding_model=? AND c.embedding IS NOT NULL AND (c.embedding <=> CAST(? AS vector))<=? ORDER BY c.embedding <=> CAST(? AS vector) LIMIT 16",
@@ -150,12 +176,20 @@ export async function answer(
       service,
     ]);
   });
-  const ranked = rows
-    .map((r) => ({
-      r,
-      score: query.filter((t) => r.body.toLowerCase().includes(t)).length,
-    }))
-    .sort((a, b) => b.score - a.score);
+  const rank = (wanted: string[]) =>
+    rows
+      .map((r) => ({
+        r,
+        score: wanted.filter((t) => r.body.toLowerCase().includes(t)).length,
+      }))
+      .sort((a, b) => b.score - a.score);
+  let ranked = rank(expand(query));
+  // A short follow-up ("and then?") shares no words with the passage it is
+  // about, so fall back to the words of the previous question.
+  if (!vector && !ranked.some((x) => x.score > 0)) {
+    const previous = input.history.filter((m) => m.role === "user").at(-1);
+    if (previous) ranked = rank(expand(terms(previous.text)));
+  }
   const evidence = ranked
     .filter((x) => x.score > 0 || vector)
     .slice(0, 6)

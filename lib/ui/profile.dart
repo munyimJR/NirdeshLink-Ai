@@ -96,7 +96,7 @@ class ProfilePage extends StatelessWidget {
               onTap: () {
                 a.clearChat();
                 ScaffoldMessenger.of(c)
-                    .showSnackBar(SnackBar(content: Text(l.clearChat)));
+                    .showSnackBar(SnackBar(content: Text(l.chatCleared)));
               },
             ),
           ],

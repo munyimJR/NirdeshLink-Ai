@@ -9,9 +9,23 @@ from urllib.robotparser import RobotFileParser
 import httpx
 from bs4 import BeautifulSoup, Tag
 from pypdf import PdfReader
+from pypdf.errors import PyPdfError
+
+from .providers import CompatibleProvider, ProviderUnavailable
 
 AGENT = "NirdeshLinkMonitor/0.1"
 MAX_BYTES = 4_000_000
+# Expected failures of one source or passage: network, parsing or provider.
+ITEM_ERRORS = (
+    httpx.HTTPError,
+    PyPdfError,
+    ProviderUnavailable,
+    ValueError,
+    KeyError,
+    IndexError,
+    OSError,
+    RuntimeError,
+)
 
 
 class ManualReview(Exception):
@@ -146,22 +160,26 @@ async def monitor_once():
                     outcome = "checked"
             except (Disallowed, ManualReview) as e:
                 outcome = "blocked" if isinstance(e, Disallowed) else "manual_required"
-            except (httpx.HTTPError, ValueError, RuntimeError):
-                pass
+            except ITEM_ERRORS as e:
+                # One unreadable source must not stop the remaining checks.
+                print("Source check failed:", type(e).__name__, flush=True)
             await post("check", {"source_id": source["id"], "outcome": outcome})
-        from .providers import CompatibleProvider
-
         provider = CompatibleProvider()
         for chunk in work["chunks"]:
-            vector = (await provider.embed([chunk["body"]]))[0]
-            await post(
-                "embedding",
-                {
-                    "id": chunk["id"],
-                    "model": os.environ["EMBEDDING_MODEL"],
-                    "vector": vector,
-                },
-            )
+            try:
+                vector = (await provider.embed([chunk["body"]]))[0]
+                await post(
+                    "embedding",
+                    {
+                        "id": chunk["id"],
+                        "model": os.environ["EMBEDDING_MODEL"],
+                        "vector": vector,
+                    },
+                )
+            except ITEM_ERRORS as e:
+                # Unindexed passages are retried next run. Video checks continue.
+                print("Embedding failed:", type(e).__name__, flush=True)
+                break
         key = os.getenv("YOUTUBE_API_KEY")
         if key:
             for start in range(0, len(work["videos"]), 50):

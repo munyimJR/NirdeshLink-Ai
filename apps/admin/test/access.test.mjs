@@ -20,3 +20,24 @@ test("review queue excludes published records", () => {
     ["video", "document"],
   );
 });
+
+test("only the latest check of each source counts as needing attention", async () => {
+  const { needsAttention, published } = await import("../src/access.mjs");
+  const checks = [
+    { source_id: "a", outcome: "checked" },
+    { source_id: "a", outcome: "failed" },
+    { source_id: "b", outcome: "blocked" },
+  ];
+  assert.deepEqual(
+    needsAttention(checks).map((c) => c.source_id),
+    ["b"],
+  );
+  const documents = [
+    { id: "1", source_id: "a", section: "fees", status: "superseded" },
+    { id: "2", source_id: "a", section: "fees", status: "approved" },
+  ];
+  assert.equal(
+    published({ documents }, { source_id: "a", section: "fees" }).id,
+    "2",
+  );
+});
