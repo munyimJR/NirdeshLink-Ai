@@ -318,4 +318,46 @@ class StringsEn extends Strings {
 
   @override
   String get chatCleared => 'Conversation cleared';
+
+  @override
+  String get stepsCount => 'steps';
+
+  @override
+  String get stepLabel => 'Step';
+
+  @override
+  String get visualGuide => 'Step by step with screenshots';
+
+  @override
+  String get noVisual =>
+      'A screenshot guide is not available for this service yet.';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get previous => 'Previous';
+
+  @override
+  String get capturedOn => 'Screenshot taken from the official site';
+
+  @override
+  String get screenshotNote =>
+      'Official sites change. If your screen differs, follow the official page.';
+
+  @override
+  String get openPage => 'Open official page';
+
+  @override
+  String get zoomHint => 'Tap the picture to enlarge it.';
+
+  @override
+  String get suggestNid => 'What documents do I need to correct my NID?';
+
+  @override
+  String get suggestLand => 'How long does land mutation take?';
+
+  @override
+  String get noSpeech =>
+      'No speech was heard. Check the microphone and try again.';
 }

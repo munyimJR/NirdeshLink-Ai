@@ -30,8 +30,10 @@ async def select_reviewed(q: Question, provider: LLMProvider):
     if required - {p.section for p in candidates} or not candidates:
         return abstain()
     # Short numeric references avoid transcription errors when using small models.
+    # The opening of each passage is enough to choose, and keeps CPU time short.
+    candidates = candidates[:4]
     items = [
-        {"choice": i + 1, "passage": p.body, "topic": p.locator}
+        {"choice": i + 1, "passage": p.body[:360], "topic": p.locator}
         for i, p in enumerate(candidates)
     ]
     raw = await provider.generate(

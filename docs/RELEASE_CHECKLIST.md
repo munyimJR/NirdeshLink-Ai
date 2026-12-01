@@ -2,7 +2,7 @@
 
 ## Before release
 
-- [ ] A reviewer inspects the official source and approves or rejects the staged E-Passport guide and tutorial. Nothing is published until then.
+- [ ] A reviewer checks every published guide, translation and tutorial. The local content was approved in bulk, and tutorials were not watched.
 - [ ] Choose a release application ID (currently `com.example.nirdeshlink`) and configure Android and iOS signing. Android release builds currently use debug keys.
 - [ ] Replace the default Flutter launcher icons and web icons with NirdeshLink artwork.
 - [ ] Supply production credentials: `DATABASE_URL`, `INTERNAL_KEY`, editorial keys, model, embedding and speech provider settings, `YOUTUBE_API_KEY`.
@@ -16,11 +16,13 @@
 
 | Area | Limitation |
 | --- | --- |
-| Content | One narrow E-Passport guide is staged. The other five services show "Information being prepared". |
+| Content | Guides are short. There are no passport or NID fees. Birth registration covers the Dubai consulate only. |
+| Screenshots | None for passport or birth registration. Official pages can change after capture. |
 | Retrieval | SQLite uses keyword matching with a small English, Banglish and Bangla word list. Semantic retrieval needs PostgreSQL and an embedding model. |
 | Local model | Extractive mode relies on keyword rules to decline fee, document, eligibility and timing questions. Differently worded questions may still receive a related passage. |
 | Development assistant | Without a model it answers only a few exact passport questions. |
-| Speech | The local recogniser performs poorly on Bangla. Voice is push-to-talk only. |
+| Speech | English works locally. Bangla recognition is unreliable on synthetic audio and untested with real speakers. A hosted speech provider is the likely fix. Voice is push-to-talk only. |
+| Speed | Bangla questions can take 5 to 35 seconds on a laptop CPU. |
 | Accounts | No sign-in or sync. Bookmarks stay on the device. |
 | Notifications | In-app updates only. No push delivery. |
 | Admin | Documents are imported as text or fetched by the monitor. There is no file upload or topic editor. |

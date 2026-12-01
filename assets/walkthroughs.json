@@ -1,0 +1,123 @@
+[
+  {
+    "service": "nid",
+    "id": "nid-account",
+    "title_en": "Open an online account (you already have an NID)",
+    "title_bn": "অনলাইন অ্যাকাউন্ট খুলুন (আপনার এনআইডি আছে)",
+    "url": "https://services.nidw.gov.bd/nid-pub/",
+    "captured": "2026-12-01",
+    "steps": [
+      {
+        "image": "nid-home",
+        "highlight": [0.121, 0.513, 0.745, 0.062],
+        "en": "Open the NID application system. Choose “রেজিস্টার করুন” (Register).",
+        "bn": "এনআইডি আবেদন সিস্টেম খুলুন। “রেজিস্টার করুন” বেছে নিন।"
+      },
+      {
+        "image": "nid-register",
+        "highlight": [0.119, 0.857, 0.762, 0.063],
+        "en": "Enter your NID or form number, date of birth and the code shown. Then choose “সাবমিট” (Submit). Type these only on the official site.",
+        "bn": "এনআইডি অথবা ফর্ম নম্বর, জন্ম তারিখ ও ছবির কোড লিখে “সাবমিট” চাপুন। এসব তথ্য কেবল সরকারি সাইটে লিখবেন।"
+      }
+    ]
+  },
+  {
+    "service": "nid",
+    "id": "nid-new",
+    "title_en": "Apply as a new voter (you have no NID)",
+    "title_bn": "নতুন ভোটার হিসেবে আবেদন (এনআইডি নেই)",
+    "url": "https://services.nidw.gov.bd/nid-pub/",
+    "captured": "2026-12-01",
+    "steps": [
+      {
+        "image": "nid-home",
+        "highlight": [0.121, 0.828, 0.745, 0.065],
+        "en": "On the first page, choose “আবেদন করুন” (Apply) under new registration.",
+        "bn": "প্রথম পাতায় নতুন নিবন্ধনের নিচে “আবেদন করুন” বেছে নিন।"
+      },
+      {
+        "image": "nid-new",
+        "highlight": [0.119, 0.857, 0.762, 0.063],
+        "en": "Enter your full name in English, date of birth and the code shown. Then choose “পরবর্তী” (Next).",
+        "bn": "ইংরেজিতে পুরো নাম, জন্ম তারিখ ও ছবির কোড লিখে “পরবর্তী” চাপুন।"
+      }
+    ]
+  },
+  {
+    "service": "driving",
+    "id": "driving-account",
+    "title_en": "Open a BRTA Service Portal account",
+    "title_bn": "বিআরটিএ সার্ভিস পোর্টালে অ্যাকাউন্ট খুলুন",
+    "url": "https://bsp.brta.gov.bd/",
+    "captured": "2026-12-01",
+    "steps": [
+      {
+        "image": "driving-home",
+        "highlight": [0.43, 0.058, 0.14, 0.047],
+        "en": "Open the BRTA Service Portal and choose “নিবন্ধন” (Registration).",
+        "bn": "বিআরটিএ সার্ভিস পোর্টাল খুলে “নিবন্ধন” বেছে নিন।"
+      },
+      {
+        "image": "driving-register",
+        "en": "Scroll down the registration page. Enter your date of birth, NID number, the mobile number registered with that NID and the security code.",
+        "bn": "নিবন্ধন পাতার নিচে যান। জন্ম তারিখ, এনআইডি নম্বর, ওই এনআইডিতে নিবন্ধিত মোবাইল নম্বর ও সিকিউরিটি কোড লিখুন।"
+      },
+      {
+        "image": "driving-login",
+        "highlight": [0.119, 0.826, 0.265, 0.046],
+        "en": "After registration, sign in with your email or mobile number, password and the security code.",
+        "bn": "নিবন্ধনের পর ইমেইল বা মোবাইল নম্বর, পাসওয়ার্ড ও সিকিউরিটি কোড দিয়ে প্রবেশ করুন।"
+      }
+    ]
+  },
+  {
+    "service": "tax",
+    "id": "tax-ereturn",
+    "title_en": "Start on the NBR eReturn site",
+    "title_bn": "এনবিআর ই-রিটার্ন সাইটে শুরু করুন",
+    "url": "https://etaxnbr.gov.bd/",
+    "captured": "2026-12-01",
+    "steps": [
+      {
+        "image": "tax-home",
+        "highlight": [0.039, 0.573, 0.922, 0.234],
+        "en": "The first page offers eTIN registration and eReturn. To file a return, choose “eReturn”.",
+        "bn": "প্রথম পাতায় ই-টিন নিবন্ধন ও ই-রিটার্ন আছে। রিটার্ন দিতে “eReturn” বেছে নিন।"
+      },
+      {
+        "image": "tax-ereturn",
+        "highlight": [0.477, 0.539, 0.364, 0.071],
+        "en": "The site asks whether you are registered in eReturn. Choose the answer that applies. New users choose “I am not yet registered”.",
+        "bn": "আপনি ই-রিটার্নে নিবন্ধিত কি না জানতে চাইবে। প্রযোজ্য উত্তরটি বেছে নিন। নতুন ব্যবহারকারী “I am not yet registered” বেছে নেবেন।"
+      }
+    ]
+  },
+  {
+    "service": "land",
+    "id": "land-mutation",
+    "title_en": "Start an online mutation (namjari) application",
+    "title_bn": "অনলাইনে নামজারি আবেদন শুরু করুন",
+    "url": "https://mutation.land.gov.bd/",
+    "captured": "2026-12-01",
+    "steps": [
+      {
+        "image": "land-home",
+        "highlight": [0.029, 0.356, 0.452, 0.058],
+        "en": "Open the mutation system and choose “নতুন আবেদন করতে ক্লিক করুন” (New application).",
+        "bn": "মিউটেশন সিস্টেম খুলে “নতুন আবেদন করতে ক্লিক করুন” বেছে নিন।"
+      },
+      {
+        "image": "land-login",
+        "highlight": [0.546, 0.647, 0.146, 0.027],
+        "en": "The land owner sign-in page opens. If you have no account, choose “Register”.",
+        "bn": "ভূমি মালিকের লগইন পাতা খুলবে। অ্যাকাউন্ট না থাকলে “Register” বেছে নিন।"
+      },
+      {
+        "image": "land-register",
+        "highlight": [0.158, 0.673, 0.684, 0.043],
+        "en": "Enter your name in English letters, mobile number and the captcha letters, then choose “Submit”.",
+        "bn": "ইংরেজি অক্ষরে নাম, মোবাইল নম্বর ও ক্যাপচা লিখে “Submit” চাপুন।"
+      }
+    ]
+  }
+]

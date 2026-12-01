@@ -19,9 +19,16 @@ def recognizer():
         os.environ["WHISPER_MODEL_DIR"],
         device="cpu",
         compute_type="int8",
-        cpu_threads=2,
+        cpu_threads=4,
         local_files_only=True,
     )
+
+
+def readable(text):
+    """Discard output in an unrelated script, which the model emits for noise."""
+    letters = [c for c in text if c.isalpha()]
+    known = [c for c in letters if c.isascii() or "ঀ" <= c <= "৿"]
+    return text if letters and len(known) >= 0.8 * len(letters) else ""
 
 
 def recognize(pcm, language):
@@ -30,10 +37,21 @@ def recognize(pcm, language):
     audio = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768
     if len(audio) < 1600 or np.abs(audio).max() < 0.001:
         return ""
+    # Quiet microphones, common on emulators, are scaled up before recognition.
+    audio = audio * min(0.9 / np.abs(audio).max(), 20.0)
     segments, _ = recognizer().transcribe(
-        audio, language=language, beam_size=2, condition_on_previous_text=False
+        audio,
+        language=language,
+        # One greedy pass. Retrying unclear audio at higher temperatures took
+        # over a minute on a laptop CPU and still produced noise.
+        beam_size=1,
+        temperature=0.0,
+        condition_on_previous_text=False,
+        without_timestamps=True,
+        max_new_tokens=128,
+        vad_filter=True,
     )
-    return " ".join(s.text.strip() for s in segments).strip()
+    return readable(" ".join(s.text.strip() for s in segments).strip())
 
 
 @lru_cache(maxsize=1)

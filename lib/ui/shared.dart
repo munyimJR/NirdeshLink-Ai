@@ -4,13 +4,15 @@ import 'package:url_launcher/url_launcher.dart';
 import '../l10n/strings.dart';
 import '../data/session.dart';
 
-const navy = Color(0xff123b63),
-    blue = Color(0xff1769c2),
+const forest = Color(0xff08402c),
+    leaf = Color(0xff0b7a4e),
     teal = Color(0xff087766),
-    mint = Color(0xffeaf8f1),
-    bg = Color(0xfff4f7fb),
-    ink = Color(0xff172b40),
-    line = Color(0xffe1e9f1);
+    mint = Color(0xffe3f7ec),
+    bg = Color(0xffeef8f2),
+    ink = Color(0xff10261d),
+    muted = Color(0xff415a4e),
+    warning = Color(0xffe8710a),
+    line = Color(0xffd7ebe0);
 
 extension Ui on BuildContext {
   Strings get l => Strings.of(this);
@@ -26,20 +28,89 @@ const serviceIcons = {
   'land': Icons.map_outlined,
 };
 const serviceColors = {
-  'passport': blue,
+  'passport': Color(0xff1769c2),
   'nid': teal,
-  'birth': Color(0xffad6912),
-  'driving': Color(0xff7752af),
-  'tax': Color(0xff087792),
-  'land': Color(0xffb45b61),
+  'birth': Color(0xff95590d),
+  'driving': Color(0xff6b46a3),
+  'tax': Color(0xff076c85),
+  'land': Color(0xff3f7a1f),
 };
+
+/// The green wash behind every screen.
+class Backdrop extends StatelessWidget {
+  final Widget child;
+  const Backdrop(this.child, {super.key});
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: const BoxDecoration(
+      gradient: LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [
+          Color(0xff35c486),
+          Color(0xff8fdcb8),
+          Color(0xffcdeede),
+          Color(0xfff4faf6),
+        ],
+        stops: [0, .28, .58, 1],
+      ),
+    ),
+    child: child,
+  );
+}
+
+/// Translucent surface shared by cards and the header pills.
+BoxDecoration glass({double radius = 22, double opacity = .72}) =>
+    BoxDecoration(
+      gradient: LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [
+          Colors.white.withValues(alpha: opacity + .16),
+          Colors.white.withValues(alpha: opacity),
+        ],
+      ),
+      border: Border.all(color: Colors.white, width: 1.2),
+      borderRadius: BorderRadius.circular(radius),
+      boxShadow: const [
+        BoxShadow(
+          color: Color(0x1408402c),
+          blurRadius: 18,
+          offset: Offset(0, 6),
+        ),
+      ],
+    );
+
+class TapCard extends StatelessWidget {
+  final Widget child;
+  final VoidCallback onTap;
+  final EdgeInsets padding;
+  const TapCard({
+    super.key,
+    required this.child,
+    required this.onTap,
+    this.padding = const EdgeInsets.all(14),
+  });
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: glass(radius: 18),
+    child: Material(
+      type: MaterialType.transparency,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: onTap,
+        child: Padding(padding: padding, child: child),
+      ),
+    ),
+  );
+}
 
 class ServiceIcon extends StatelessWidget {
   final String slug;
   const ServiceIcon(this.slug, {super.key});
   @override
   Widget build(BuildContext context) {
-    final color = serviceColors[slug] ?? blue;
+    final color = serviceColors[slug] ?? leaf;
     return DecoratedBox(
       decoration: BoxDecoration(
         color: color.withValues(alpha: .09),
@@ -60,7 +131,7 @@ class Brand extends StatelessWidget {
     crossAxisAlignment: WrapCrossAlignment.center,
     spacing: 7,
     children: [
-      Icon(Icons.explore, color: blue, size: 29),
+      Icon(Icons.explore, color: leaf, size: 29),
       Text.rich(
         TextSpan(
           text: 'Nirdesh',
@@ -73,7 +144,7 @@ class Brand extends StatelessWidget {
           ],
         ),
         style: TextStyle(
-          color: navy,
+          color: forest,
           fontWeight: FontWeight.w800,
           fontSize: 21,
         ),
@@ -84,24 +155,24 @@ class Brand extends StatelessWidget {
 
 class Panel extends StatelessWidget {
   final Widget child;
-  final Color color;
+  final Color? color;
   final EdgeInsets padding;
   const Panel(
     this.child, {
     super.key,
-    this.color = Colors.white,
-    this.padding = const EdgeInsets.all(20),
+    this.color,
+    this.padding = const EdgeInsets.all(18),
   });
   @override
   Widget build(BuildContext context) => Container(
     width: double.infinity,
-    padding: padding,
-    decoration: BoxDecoration(
-      color: color,
-      border: Border.all(color: line),
-      borderRadius: BorderRadius.circular(18),
+    decoration: color == null
+        ? glass()
+        : glass().copyWith(gradient: null, color: color),
+    child: Material(
+      type: MaterialType.transparency,
+      child: Padding(padding: padding, child: child),
     ),
-    child: child,
   );
 }
 
@@ -111,17 +182,23 @@ class Heading extends StatelessWidget {
   const Heading(this.title, {super.key, this.subtitle});
   @override
   Widget build(BuildContext c) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 14),
+    padding: const EdgeInsets.only(top: 18, bottom: 10),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           title,
-          style: Theme.of(c).textTheme.headlineSmall
-              ?.copyWith(fontWeight: FontWeight.w700, color: navy),
+          style: Theme.of(c).textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.w700,
+            color: forest,
+            fontSize: 22,
+          ),
         ),
         if (subtitle != null)
-          Text(subtitle!, style: const TextStyle(color: Color(0xff475e72))),
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(subtitle!, style: const TextStyle(color: forest)),
+          ),
       ],
     ),
   );
@@ -131,14 +208,26 @@ class Body extends StatelessWidget {
   final List<Widget> children;
   const Body(this.children, {super.key});
   @override
-  Widget build(BuildContext c) => ListView(
-    padding: EdgeInsets.fromLTRB(
-      MediaQuery.sizeOf(c).width < 650 ? 16 : 32,
-      12,
-      MediaQuery.sizeOf(c).width < 650 ? 16 : 32,
-      32,
-    ),
-    children: children,
+  Widget build(BuildContext c) => LayoutBuilder(
+    builder: (c, b) {
+      // Keep one aligned column on wide screens.
+      final side = b.maxWidth > 1080
+          ? (b.maxWidth - 1040) / 2
+          : b.maxWidth < 650
+          ? 16.0
+          : 28.0;
+      return RefreshIndicator(
+        onRefresh: c.app.refresh,
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: EdgeInsets.fromLTRB(side, 4, side, 32),
+          children: [
+            for (final child in children)
+              SizedBox(width: double.infinity, child: child),
+          ],
+        ),
+      );
+    },
   );
 }
 
@@ -175,9 +264,9 @@ class LanguageToggle extends StatelessWidget {
         children: [
           Text(
             c.app.lang == 'bn' ? 'বাংলা' : 'EN',
-            style: const TextStyle(color: blue, fontWeight: FontWeight.bold),
+            style: const TextStyle(color: leaf, fontWeight: FontWeight.bold),
           ),
-          const Icon(Icons.arrow_drop_down, color: blue, size: 18),
+          const Icon(Icons.arrow_drop_down, color: leaf, size: 18),
         ],
       ),
     ),

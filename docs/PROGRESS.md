@@ -36,3 +36,13 @@ Audited the code against the build prompt and fixed the gaps found.
 - Completed `.env.example`, corrected web metadata and applied Dart formatting.
 
 Checks run on Windows: `flutter analyze`, `flutter test` (8), `npm test` (8), `npm run build`, `pytest` (13), `ruff`, web build, Android debug APK build, `browser-check.mjs` with and without local voice, `model-check.mjs` and `evaluate-answers.mjs`. All completed successfully. Docker, hosted PostgreSQL, physical devices and iOS were not tested. See RELEASE_CHECKLIST.md for open items.
+
+## Content and design update
+
+- Published official guides for all six services and twelve independent tutorials to the local database, with the owner's approval.
+- Added screenshot guides with highlighted controls for NID, driving licence, tax and land.
+- Redesigned the app with a green gradient, translucent cards, floating navigation, wrapping section filters, equal-height service cards and video thumbnails.
+- Retrieval now prefers passages in the answer language and the section a question asks for, and matches more Bangla and Banglish words.
+- Speech recognition uses the small model with a single greedy pass and discards output in unrelated scripts.
+
+Checks: Flutter analyze and tests (10), npm tests (8), pytest (14), ruff, web and Android debug builds, browser check with local voice, answer benchmark with the local model (108 of 108 expected decisions, tuned on that benchmark), and manual emulator checks of home, services, a service page, a screenshot guide and a Bangla question.

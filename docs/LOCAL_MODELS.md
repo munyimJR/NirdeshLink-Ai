@@ -33,3 +33,9 @@ $env:E5_MODEL_DIR = (Resolve-Path build/e5).Path
 .\.venv\Scripts\python services/ai/evaluate_voice.py
 .\.venv\Scripts\python services/ai/evaluate.py
 ```
+
+## Larger speech model
+
+`scripts/start-local.mjs` uses `build/whisper-small` when its `model.bin` exists. Download `config.json`, `vocabulary.txt`, `tokenizer.json` and `model.bin` from [Systran/faster-whisper-small](https://huggingface.co/Systran/faster-whisper-small/tree/536b0662742c02347bc0e980a01041f333bce120). The SHA-256 of `model.bin` downloaded for this workspace is `3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671`. English synthetic clips transcribed correctly in about 2 to 6 seconds. Synthetic Bangla clips did not. Real Bangla speakers have not been tested. `flutter clean` deletes the model.
+
+On the Android emulator, run `adb emu avd hostmicon` after each emulator start to use the computer microphone.

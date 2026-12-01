@@ -1,0 +1,166 @@
+{
+  "captured": "2026-12-01",
+  "sources": [
+    {
+      "service": "nid",
+      "title": "NID online services: general instructions",
+      "authority": "Bangladesh Election Commission",
+      "url": "https://services.nidw.gov.bd/nid-pub/faq?tab=faq-general",
+      "kind": "manual",
+      "documents": [
+        {
+          "section": "overview",
+          "locator": "Updating NID information",
+          "body_en": "To update your own information you must already be a voter and register on the NID website. Registration needs your current card number, a working mobile number or email, your date of birth and address details. After registering you can apply to correct card information, change your address or voter area, reprint a lost or damaged card, book a photo or signature change and check application status.",
+          "body_bn": "নিজের তথ্য হালনাগাদ করতে আপনাকে আগে থেকেই ভোটার হতে হবে এবং এনআইডি ওয়েবসাইটে নিবন্ধন করতে হবে। নিবন্ধনের জন্য বর্তমান কার্ডের নম্বর, সচল মোবাইল নম্বর অথবা ইমেইল, জন্মতারিখ ও ঠিকানার তথ্য প্রয়োজন। নিবন্ধনের পর কার্ডের তথ্য সংশোধন, ঠিকানা বা ভোটার এলাকা পরিবর্তন, হারানো বা নষ্ট কার্ড পুনর্মুদ্রণ, ছবি বা স্বাক্ষর পরিবর্তনের অ্যাপয়েন্টমেন্ট এবং আবেদনের অবস্থা দেখা যায়।"
+        },
+        {
+          "section": "documents",
+          "locator": "Documents for correcting NID information",
+          "body_en": "NID correction documents. Name or date of birth: SSC or equivalent certificate if your education is SSC or higher. Otherwise a service book or MPO if you work for a government or statutory body, or else an attested copy of passport, birth registration certificate, driving licence, trade licence or marriage deed. A complete name change also needs a magistrate court affidavit and a national newspaper notice. Father's or mother's name: your SSC, HSC or equivalent certificate if it shows the name, and attested NID copies of your father, mother, brothers and sisters. Address: attested copy of a house deed, utility bill, tenancy agreement or rent receipt. Blood group: a medical certificate. Incomplete applications are rejected.",
+          "body_bn": "এনআইডি সংশোধনের কাগজপত্র। নাম বা জন্মতারিখ: শিক্ষাগত যোগ্যতা এসএসসি বা তার বেশি হলে এসএসসি বা সমমান সনদ। না হলে সরকারি বা সংবিধিবদ্ধ সংস্থার চাকুরেদের চাকুরী বই বা এমপিও, অন্যদের পাসপোর্ট, জন্ম নিবন্ধন সনদ, ড্রাইভিং লাইসেন্স, ট্রেড লাইসেন্স বা কাবিননামার সত্যায়িত অনুলিপি। নামের আমূল পরিবর্তনে ম্যাজিস্ট্রেট আদালতের হলফনামা ও জাতীয় দৈনিকের বিজ্ঞপ্তিও লাগবে। পিতা বা মাতার নাম: নাম উল্লেখ থাকলে আপনার এসএসসি, এইচএসসি বা সমমান সনদ এবং পিতা, মাতা, ভাই ও বোনের এনআইডির সত্যায়িত অনুলিপি। ঠিকানা: বাড়ির দলিল, ইউটিলিটি বিল, ভাড়া চুক্তি বা ভাড়া রশিদের সত্যায়িত অনুলিপি। রক্তের গ্রুপ: ডাক্তারি সনদ। অসম্পূর্ণ আবেদন বাতিল হয়।"
+        },
+        {
+          "section": "eligibility",
+          "locator": "New registration",
+          "body_en": "A Bangladeshi citizen who is not yet registered and is aged 10 or older can fill in the new registration form online and then give biometrics at the upazila or thana election office on schedule. Supporting papers include the printed online form, proof of age such as an SSC certificate, birth registration, passport, driving licence or TIN, proof of address such as a utility bill, rent receipt or holding tax receipt, and where applicable a citizenship certificate and NID copies of parents or spouse. A registered voter must not apply again.",
+          "body_bn": "১০ বছর বা তার বেশি বয়সী, এখনও নিবন্ধিত হননি এমন বাংলাদেশি নাগরিক অনলাইনে নতুন নিবন্ধন ফর্ম পূরণ করে সিডিউল অনুযায়ী উপজেলা বা থানা নির্বাচন অফিসে বায়োমেট্রিক দেবেন। সংযুক্ত কাগজ: অনলাইন ফর্মের প্রিন্ট কপি, বয়সের প্রমাণ যেমন এসএসসি সনদ, জন্ম নিবন্ধন, পাসপোর্ট, ড্রাইভিং লাইসেন্স বা টিআইএন, ঠিকানার প্রমাণ যেমন ইউটিলিটি বিল, বাড়ি ভাড়ার রশিদ বা হোল্ডিং ট্যাক্স রশিদ, এবং প্রযোজ্য ক্ষেত্রে নাগরিকত্ব সনদ ও পিতা-মাতা বা স্বামী-স্ত্রীর এনআইডি কপি। নিবন্ধিত ভোটার পুনরায় আবেদন করবেন না।"
+        },
+        {
+          "section": "steps",
+          "locator": "New registration process",
+          "body_en": "New NID registration steps. Fill in the online form correctly in its parts: personal information, other information, and present and permanent address. You can save a partly completed form after at least one part. Write everything except your full name in Bangla Unicode. Check the preview, create the PDF, print it and submit it with the required papers at the nearest election office. After your information and address are verified, a message arrives by mobile or email. Then register your online account and collect the card.",
+          "body_bn": "নতুন এনআইডি নিবন্ধনের ধাপ। ব্যক্তিগত তথ্য, অন্যান্য তথ্য এবং বর্তমান ও স্থায়ী ঠিকানা অংশে অনলাইন ফর্ম সঠিকভাবে পূরণ করুন। অন্তত একটি অংশ শেষ করে ফর্ম সংরক্ষণ করা যায়। পূর্ণনাম ছাড়া সব তথ্য বাংলা ইউনিকোডে লিখুন। প্রিভিউ দেখে পিডিএফ তৈরি করুন, প্রিন্ট করে প্রয়োজনীয় কাগজসহ নিকটস্থ নির্বাচন অফিসে জমা দিন। তথ্য ও ঠিকানা যাচাইয়ের পর মোবাইল বা ইমেইলে বার্তা আসবে। এরপর অনলাইন অ্যাকাউন্ট নিবন্ধন করে কার্ড সংগ্রহ করুন।"
+        }
+      ]
+    },
+    {
+      "service": "birth",
+      "title": "Birth registration at the Consulate General in Dubai",
+      "authority": "Consulate General of Bangladesh, Dubai",
+      "url": "https://bcgdubai.gov.bd/birth-registration/",
+      "kind": "manual",
+      "documents": [
+        {
+          "section": "steps",
+          "locator": "Application process · Dubai consulate only",
+          "body_en": "For birth registration through the Bangladesh Consulate General in Dubai only: step 1, apply online. Step 2, submit the application and all supporting documents to the consulate's appointed service centre. Step 3, collect the certificate from the service centre. Procedures inside Bangladesh may differ.",
+          "body_bn": "কেবল দুবাইয়ের বাংলাদেশ কনস্যুলেট জেনারেলের মাধ্যমে জন্ম নিবন্ধনের জন্য: ধাপ ১, অনলাইনে আবেদন করুন। ধাপ ২, আবেদন ও সব কাগজপত্র কনস্যুলেটের নির্ধারিত সেবা কেন্দ্রে জমা দিন। ধাপ ৩, সেবা কেন্দ্র থেকে সনদ সংগ্রহ করুন। বাংলাদেশের ভেতরের নিয়ম ভিন্ন হতে পারে।"
+        },
+        {
+          "section": "documents",
+          "locator": "Required documents, adults · Dubai consulate only",
+          "body_en": "Dubai consulate only, documents for adults applying for birth registration: the printed and signed online application form, two recent passport-size photos with a white background not older than 6 months, the original passport with a photocopy of the photo page, a photocopy of a PSC, JSC, SSC or HSC certificate or a citizenship certificate from the ward commissioner or union parishad chairman, and proof of permanent address if it differs from the passport.",
+          "body_bn": "কেবল দুবাই কনস্যুলেট, প্রাপ্তবয়স্কের জন্ম নিবন্ধনের কাগজপত্র: স্বাক্ষরসহ অনলাইন আবেদন ফর্মের প্রিন্ট কপি, সাদা পটভূমিতে ৬ মাসের মধ্যে তোলা দুই কপি পাসপোর্ট সাইজ ছবি, মূল পাসপোর্ট ও ছবির পাতার ফটোকপি, পিএসসি, জেএসসি, এসএসসি বা এইচএসসি সনদ অথবা ওয়ার্ড কমিশনার বা ইউনিয়ন পরিষদ চেয়ারম্যানের নাগরিকত্ব সনদের ফটোকপি, এবং পাসপোর্টের ঠিকানা থেকে ভিন্ন হলে স্থায়ী ঠিকানার প্রমাণ।"
+        },
+        {
+          "section": "fees",
+          "locator": "Fees · Dubai consulate only",
+          "body_en": "Dubai consulate only: the birth registration fee is AED 10. The service centre may charge an additional processing fee. Fees are not refundable and may change without notice.",
+          "body_bn": "কেবল দুবাই কনস্যুলেট: জন্ম নিবন্ধন ফি ১০ দিরহাম। সেবা কেন্দ্র অতিরিক্ত প্রক্রিয়াকরণ ফি নিতে পারে। ফি ফেরতযোগ্য নয় এবং নোটিশ ছাড়া পরিবর্তন হতে পারে।"
+        },
+        {
+          "section": "collection",
+          "locator": "Processing time · Dubai consulate only",
+          "body_en": "Dubai consulate only: birth certificates are issued within three working days. Collect the certificate from the appointed service centre.",
+          "body_bn": "কেবল দুবাই কনস্যুলেট: জন্ম সনদ তিন কর্মদিবসের মধ্যে দেওয়া হয়। নির্ধারিত সেবা কেন্দ্র থেকে সনদ সংগ্রহ করুন।"
+        }
+      ]
+    },
+    {
+      "service": "driving",
+      "title": "BRTA Service Portal",
+      "authority": "Bangladesh Road Transport Authority",
+      "url": "https://bsp.brta.gov.bd/",
+      "kind": "manual",
+      "documents": [
+        {
+          "section": "overview",
+          "locator": "Portal home",
+          "body_en": "The BRTA Service Portal (BSP) is the online service of the Bangladesh Road Transport Authority. Drivers and vehicle owners register there to apply for a learner driving licence, smart card driving licence, licence renewal or a duplicate licence, and to pay fees online. Support numbers shown on the portal are 16107 and 09610 990 998, Sunday to Thursday, 9 am to 4 pm.",
+          "body_bn": "বিআরটিএ সার্ভিস পোর্টাল (বিএসপি) বাংলাদেশ সড়ক পরিবহন কর্তৃপক্ষের অনলাইন সেবা। শিক্ষানবিশ ড্রাইভিং লাইসেন্স, স্মার্ট কার্ড ড্রাইভিং লাইসেন্স, লাইসেন্স নবায়ন বা ডুপ্লিকেট লাইসেন্সের আবেদন এবং অনলাইনে ফি দিতে চালক ও মোটরযান মালিকরা সেখানে নিবন্ধন করেন। পোর্টালে দেওয়া সহায়তা নম্বর ১৬১০৭ ও ০৯৬১০ ৯৯০ ৯৯৮, রবিবার থেকে বৃহস্পতিবার সকাল ৯টা থেকে বিকাল ৪টা।"
+        }
+      ]
+    },
+    {
+      "service": "driving",
+      "title": "BSP account registration",
+      "authority": "Bangladesh Road Transport Authority",
+      "url": "https://bsp.brta.gov.bd/register",
+      "kind": "manual",
+      "documents": [
+        {
+          "section": "steps",
+          "locator": "Account registration form",
+          "body_en": "To start a driving licence application, register an account on the BRTA Service Portal. The registration form asks for your date of birth, national identity card number, a mobile number that must be registered with that NID, and a security code. For a 13 digit NID number, put your birth year before it. Registered users sign in with their email or mobile number and password.",
+          "body_bn": "ড্রাইভিং লাইসেন্সের আবেদন শুরু করতে বিআরটিএ সার্ভিস পোর্টালে অ্যাকাউন্ট নিবন্ধন করুন। নিবন্ধন ফর্মে জন্ম তারিখ, জাতীয় পরিচয়পত্র নম্বর, ওই এনআইডিতে নিবন্ধিত মোবাইল নম্বর এবং সিকিউরিটি কোড চাওয়া হয়। ১৩ সংখ্যার এনআইডি নম্বরের আগে জন্মসাল যোগ করুন। নিবন্ধিত ব্যবহারকারী ইমেইল বা মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে প্রবেশ করেন।"
+        }
+      ]
+    },
+    {
+      "service": "tax",
+      "title": "NBR online tax services",
+      "authority": "National Board of Revenue",
+      "url": "https://etaxnbr.gov.bd/",
+      "kind": "manual",
+      "documents": [
+        {
+          "section": "steps",
+          "locator": "eReturn first page",
+          "body_en": "The National Board of Revenue first page lists eTIN to register as a taxpayer, eReturn to file a tax return and download an express certificate, and ReturnVerify or PSR to verify a return. After you choose eReturn, the site asks whether you are already registered in the eReturn system or not yet registered. Choose the option that applies to you.",
+          "body_bn": "জাতীয় রাজস্ব বোর্ডের প্রথম পাতায় করদাতা হিসেবে নিবন্ধনের জন্য ই-টিন, আয়কর রিটার্ন দাখিল ও এক্সপ্রেস সার্টিফিকেট ডাউনলোডের জন্য ই-রিটার্ন এবং রিটার্ন যাচাইয়ের জন্য রিটার্ন ভেরিফাই বা পিএসআর আছে। ই-রিটার্ন বেছে নিলে আপনি আগে থেকে নিবন্ধিত কি না জানতে চাওয়া হয়। আপনার জন্য প্রযোজ্য অপশন বেছে নিন।"
+        }
+      ]
+    },
+    {
+      "service": "land",
+      "title": "Mutation system",
+      "authority": "Ministry of Land",
+      "url": "https://mutation.land.gov.bd/",
+      "kind": "manual",
+      "documents": [
+        {
+          "section": "steps",
+          "locator": "Starting a new application",
+          "body_en": "To apply for land mutation (namjari) online, open the mutation system and choose the new application button. It leads to the land owner sign-in page. If you have no account, choose Register and enter your name in English letters, your mobile number and the captcha. The system supports filling in the form, paying fees and receiving the khatian online. You can check application status with your division and application number.",
+          "body_bn": "অনলাইনে নামজারি আবেদন করতে মিউটেশন সিস্টেম খুলে নতুন আবেদন বোতাম বেছে নিন। এটি ভূমি মালিকের লগইন পাতায় নিয়ে যায়। অ্যাকাউন্ট না থাকলে রেজিস্টার বেছে নিয়ে ইংরেজি অক্ষরে নাম, মোবাইল নম্বর ও ক্যাপচা লিখুন। সিস্টেমে অনলাইনে ফরম পূরণ, ফি পরিশোধ ও খতিয়ান গ্রহণ করা যায়। বিভাগ ও আবেদন নম্বর দিয়ে আবেদনের অবস্থা দেখা যায়।"
+        }
+      ]
+    },
+    {
+      "service": "land",
+      "title": "Mutation questions and answers",
+      "authority": "Ministry of Land",
+      "url": "https://mutation.land.gov.bd/query",
+      "kind": "manual",
+      "documents": [
+        {
+          "section": "overview",
+          "locator": "What mutation is",
+          "body_en": "Mutation (namjari) is the change of land ownership in government records. When a person or organisation lawfully acquires land, the record is updated in their name. After mutation the owner receives a khatian showing the owners' names, mouza name and number, plot numbers, land area and the owner's share.",
+          "body_bn": "মিউটেশন বা নামজারি হলো জমির মালিকানা পরিবর্তন। কোনো ব্যক্তি বা প্রতিষ্ঠান বৈধভাবে জমির মালিকানা অর্জন করলে সরকারি রেকর্ড সংশোধন করে তার নামে হালনাগাদ করা হয়। মিউটেশন সম্পন্ন হলে একটি খতিয়ান দেওয়া হয়, যাতে মালিকের নাম, মৌজার নাম ও নম্বর, দাগ নম্বর, জমির পরিমাণ ও মালিকের প্রাপ্য অংশ থাকে।"
+        },
+        {
+          "section": "collection",
+          "locator": "Mutation processing time",
+          "body_en": "Mutation processing time: 28 working days in ordinary cases. For expatriates 12 working days in metropolitan areas and 9 working days in other areas. 10 working days for certified freedom fighters. 7 working days for important, export oriented or foreign invested industries.",
+          "body_bn": "নামজারি সেবা পাওয়ার সময়: সাধারণ ক্ষেত্রে ২৮ কার্যদিবস। প্রবাসীদের জন্য মহানগর এলাকায় ১২ ও অন্যান্য এলাকায় ৯ কার্যদিবস। সনদপ্রাপ্ত মুক্তিযোদ্ধাদের জন্য ১০ কার্যদিবস। গুরুত্বপূর্ণ, রপ্তানিমুখী বা বৈদেশিক বিনিয়োগপুষ্ট শিল্প প্রতিষ্ঠানের জন্য ৭ কার্যদিবস।"
+        }
+      ]
+    }
+  ],
+  "videos": [
+    { "service": "passport", "youtube_id": "ZsJBEU8QJzw", "title": "নিজেই ই পাসপোর্ট আবেদন করবেন যেভাবে | Bangladesh e-Passport Application: Step-by-Step Guide", "channel": "Saifur Rahman Azim", "language": "bn", "topic": "Online application", "classification": "independent" },
+    { "service": "passport", "youtube_id": "v8tAQcIKuyk", "title": "epassport application apply online process form bangladesh 2026", "channel": "BD Govt Service Rules", "language": "mixed", "topic": "Online application", "classification": "independent" },
+    { "service": "nid", "youtube_id": "6iiSLiMERiI", "title": "NID Card Correction New Rules 2026 | এনআইডি কার্ড সংশোধনের নতুন নিয়ম", "channel": "Muslim Official 360", "language": "bn", "topic": "Correction", "classification": "independent" },
+    { "service": "nid", "youtube_id": "JhSGNJgTczU", "title": "এনআইডি কার্ড সংশোধন করার নিয়ম | Nid Card Correction Online BD", "channel": "AFR Technology", "language": "bn", "topic": "Correction", "classification": "independent" },
+    { "service": "birth", "youtube_id": "ytgZROHSEgY", "title": "অনলাইনে নতুন জন্ম নিবন্ধন আবেদন ২০২৬ | Birth Registration Online Apply", "channel": "Chandina It Computer", "language": "bn", "topic": "New registration", "classification": "independent" },
+    { "service": "birth", "youtube_id": "RAQSxKhY8-M", "title": "জন্ম নিবন্ধন করার নতুন নিয়ম | কি কাগজপত্র লাগবে", "channel": "Tech Bangla IT", "language": "bn", "topic": "Documents", "classification": "independent" },
+    { "service": "driving", "youtube_id": "98PpFzQr0aM", "title": "২০২৬ সালে দালাল ছাড়া ড্রাইভিং লাইসেন্স আবেদন | BRTA Driving License Apply Mobile 2026", "channel": "MKV20", "language": "bn", "topic": "Learner licence", "classification": "independent" },
+    { "service": "driving", "youtube_id": "55ic1VmgKEU", "title": "অনলাইনে লার্নার ড্রাইভিং লাইসেন্স আবেদন করার নিয়ম ও কাগজপত্র", "channel": "Habiba Mobile Solution-HMS", "language": "bn", "topic": "Learner licence", "classification": "independent" },
+    { "service": "tax", "youtube_id": "-zZLIpjbVQs", "title": "নতুন e-TIN আবেদন ২০২৬ | New TIN Registration 2026 Bangladesh", "channel": "Online Application SHEBA", "language": "bn", "topic": "e-TIN registration", "classification": "independent" },
+    { "service": "tax", "youtube_id": "nFw0ycyALvY", "title": "কিভাবে ই-টিন সার্টিফিকেট বানাবেন? How to Apply for E-TIN Certificate on Mobile", "channel": "Hasan Uj Jaman", "language": "bn", "topic": "e-TIN registration", "classification": "independent" },
+    { "service": "land", "youtube_id": "aE-m3_tQKpk", "title": "নামজারি বা মিউটেশন করার সহজ নিয়ম ২০২৬ | E-Mutation Process", "channel": "B Learn", "language": "bn", "topic": "Mutation", "classification": "independent" },
+    { "service": "land", "youtube_id": "0I4tzpvQpqA", "title": "ই নামজারি আবেদন করার নিয়ম। Land Mutation Online in Bangladesh", "channel": "Chandina It Computer", "language": "bn", "topic": "Mutation", "classification": "independent" }
+  ]
+}

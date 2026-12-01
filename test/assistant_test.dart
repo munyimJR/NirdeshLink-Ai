@@ -86,6 +86,37 @@ void main() {
     await expectLater(t, meetsGuideline(labeledTapTargetGuideline));
   });
 
+  testWidgets('The screenshot guide moves through its steps', (t) async {
+    await open(t, NavigatorApi('', http.Client()));
+    await t.tap(find.text('Services').last);
+    await t.pumpAndSettle();
+    await t.tap(find.text('National Identity Card'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Open an online account (you already have an NID)'));
+    await t.pumpAndSettle();
+    expect(find.text('Step 1 / 2'), findsOneWidget);
+    await t.tap(find.text('Next'));
+    await t.pumpAndSettle();
+    expect(find.text('Step 2 / 2'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
+  test('Every screenshot used by a guide is bundled', () {
+    final guides =
+        jsonDecode(File('assets/walkthroughs.json').readAsStringSync()) as List;
+    for (final guide in guides) {
+      for (final step in guide['steps']) {
+        expect(
+          File('assets/steps/${step['image']}.jpg').existsSync(),
+          isTrue,
+          reason: step['image'],
+        );
+        expect(step['en'], isNotEmpty);
+        expect(step['bn'], isNotEmpty);
+      }
+    }
+  });
+
   test('Spoken text omits citation markers', () {
     expect(
       spokenText('Open the portal. [1]\nSelect. [12]'),

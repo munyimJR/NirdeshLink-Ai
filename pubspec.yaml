@@ -26,6 +26,8 @@ flutter:
   generate: true
   assets:
     - assets/catalogue.json
+    - assets/walkthroughs.json
+    - assets/steps/
   fonts:
     - family: Hind Siliguri
       fonts:

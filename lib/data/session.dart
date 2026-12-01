@@ -11,7 +11,7 @@ class Session extends ChangeNotifier {
   final SharedPreferences prefs;
   final NavigatorApi api;
   List<Service> services;
-  List<Json> videos = [], updates = [];
+  List<Json> videos = [], updates = [], walkthroughs = [];
   final Map<String, List<Json>> conversations = {};
   bool loading = false, offline = true;
   String voiceMode = "unknown";
@@ -20,11 +20,14 @@ class Session extends ChangeNotifier {
     final raw = jsonDecode(
       await rootBundle.loadString('assets/catalogue.json'),
     ) as List;
+    final guides = jsonDecode(
+      await rootBundle.loadString('assets/walkthroughs.json'),
+    ) as List;
     return Session(
       await SharedPreferences.getInstance(),
       api,
       raw.cast<Json>().map(Service.new).toList(),
-    );
+    )..walkthroughs = guides.cast<Json>();
   }
 
   String get lang => prefs.getString('language') ?? 'bn';
