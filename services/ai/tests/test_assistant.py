@@ -1,0 +1,127 @@
+import base64
+import json
+
+import pytest
+from fastapi.testclient import TestClient
+from nirdesh.app import app
+from nirdesh.assistant import Question, development_answer, grounded_answer
+from nirdesh.providers import decode_pcm
+
+
+def question():
+    return Question(
+        question="Where do I start my passport application?",
+        language="en",
+        service="passport",
+        evidence=[
+            {
+                "id": "A",
+                "body": "A test passage.",
+                "title": "Test source",
+                "section": "steps",
+                "authority": "Test authority",
+                "reviewed_at": "2026-11-01",
+                "locator": "Step 1 · Regional availability",
+            }
+        ],
+    )
+
+
+class Model:
+    def __init__(self, result):
+        self.result = result
+
+    async def generate(self, messages):
+        assert json.loads(messages[-1]["content"])["service"] == "passport"
+        return self.result
+
+
+@pytest.mark.parametrize(
+    "key,quote,status",
+    [
+        ("A", "test passage", "answer"),
+        ("invented", "test passage", "insufficient"),
+        ("A", "unrelated", "insufficient"),
+    ],
+)
+def test_citations(key, quote, status):
+    import asyncio
+
+    result = asyncio.run(
+        grounded_answer(
+            question(),
+            Model(
+                {
+                    "status": "answer",
+                    "claims": [{"id": key, "quote": quote, "text": "Grounded sample."}],
+                }
+            ),
+        )
+    )
+    assert result["status"] == status
+
+
+def test_local_rejects_uncovered_topics():
+    q = question()
+    assert development_answer(q)["mode"] == "development"
+    q.question = "What is the fee?"
+    assert development_answer(q)["status"] == "insufficient"
+
+
+def test_private_service_and_voice_fail_closed(monkeypatch):
+    token = "x" * 40
+    monkeypatch.setenv("INTERNAL_KEY", token)
+    monkeypatch.delenv("ASR_MODEL", raising=False)
+    client = TestClient(app)
+    assert client.post("/chat", json=question().model_dump()).status_code == 401
+    headers = {"Authorization": "Bearer " + token}
+    assert (
+        client.post(
+            "/transcribe", headers=headers, json={"pcm": "!", "language": "bn"}
+        ).status_code
+        == 422
+    )
+    audio = bytes(640)
+    encoded = base64.b64encode(audio).decode()
+    assert decode_pcm(encoded) == audio
+    assert (
+        client.post(
+            "/transcribe", headers=headers, json={"pcm": encoded, "language": "bn"}
+        ).status_code
+        == 503
+    )
+    assert (
+        client.post(
+            "/speak", headers=headers, json={"text": "", "language": "bn"}
+        ).status_code
+        == 422
+    )
+
+
+def test_voice_roundtrip_with_injected_provider(monkeypatch, tmp_path):
+    import nirdesh.app as module
+
+    token = "v" * 40
+    monkeypatch.setenv("INTERNAL_KEY", token)
+
+    async def transcribe(pcm, language):
+        assert pcm == bytes(640) and language == "bn"
+        return "পরীক্ষা"
+
+    async def speak(text, language):
+        assert text == "পরীক্ষা"
+        return b"test audio"
+
+    monkeypatch.setattr(module.provider, "transcribe", transcribe)
+    monkeypatch.setattr(module.provider, "speak", speak)
+    monkeypatch.chdir(tmp_path)
+    client = TestClient(app, headers={"Authorization": "Bearer " + token})
+    assert client.post(
+        "/transcribe",
+        json={"pcm": base64.b64encode(bytes(640)).decode(), "language": "bn"},
+    ).json() == {"text": "পরীক্ষা"}
+    assert (
+        client.post("/speak", json={"text": "পরীক্ষা", "language": "bn"}).content
+        == b"test audio"
+    )
+    assert list(tmp_path.iterdir()) == []

@@ -1,0 +1,44 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: nirdesh
+      POSTGRES_USER: nirdesh
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - catalogue:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nirdesh -d nirdesh"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    env_file: .env
+    environment:
+      DATABASE_URL: ${COMPOSE_DATABASE_URL:?Set the internal PostgreSQL connection string}
+      AI_URL: http://ai:8000
+    ports: ["127.0.0.1:4100:4100"]
+    depends_on:
+      db:
+        condition: service_healthy
+      ai:
+        condition: service_started
+  ai:
+    build:
+      context: .
+      dockerfile: services/ai/Dockerfile
+    env_file: .env
+  monitor:
+    build:
+      context: .
+      dockerfile: services/ai/Dockerfile
+    env_file: .env
+    environment:
+      GATEWAY_URL: http://api:4100
+    command: ["python","-m","nirdesh.ingest"]
+    depends_on: [api]
+volumes:
+  catalogue:

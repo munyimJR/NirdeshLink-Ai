@@ -1,0 +1,16 @@
+.git
+.env
+.venv
+.dart_tool
+node_modules
+**/node_modules
+**/dist
+**/__pycache__
+database/*.sqlite*
+build
+android
+ios
+macos
+linux
+windows
+Design

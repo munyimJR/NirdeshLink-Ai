@@ -1,0 +1,16 @@
+{
+  "source": {
+    "service": "passport",
+    "title": "Check e-Passport availability in your region",
+    "authority": "Department of Immigration and Passports",
+    "url": "https://epassport.gov.bd/onboarding",
+    "kind": "html"
+  },
+  "document": {
+    "section": "steps",
+    "body_en": "To check where to start an e-Passport application, open the official onboarding page. Select whether you are applying from Bangladesh. For an application from Bangladesh, the page asks for the district of your present address and the nearest police station.",
+    "body_bn": "ই-পাসপোর্টের আবেদন কোথা থেকে শুরু করবেন জানতে সরকারি পোর্টালে যান। বাংলাদেশ থেকে আবেদন করছেন কি না তা নির্বাচন করুন। বাংলাদেশ থেকে আবেদন করলে বর্তমান ঠিকানার জেলা এবং নিকটস্থ থানা নির্বাচন করতে বলা হয়।",
+    "locator": "Step 1 · Regional availability",
+    "publication_date": ""
+  }
+}

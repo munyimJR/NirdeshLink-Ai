@@ -1,0 +1,108 @@
+{"id":"1-en","language":"en","question":"Where do I start my passport application?","service":"passport","expected_status":"answer","expected_evidence":"passport-onboarding-step-1"}
+{"id":"1-bn","language":"bn","question":"পাসপোর্টের আবেদন কোথা থেকে শুরু করব?","service":"passport","expected_status":"answer","expected_evidence":"passport-onboarding-step-1"}
+{"id":"1-banglish","language":"banglish","question":"passport abedon kothay shuru korbo?","service":"passport","expected_status":"answer","expected_evidence":"passport-onboarding-step-1"}
+{"id":"2-en","language":"en","question":"How do I check e-passport availability in my region?","service":"passport","expected_status":"answer","expected_evidence":"passport-onboarding-step-1"}
+{"id":"2-bn","language":"bn","question":"আমার এলাকায় ই-পাসপোর্ট সেবা আছে কি না কীভাবে দেখব?","service":"passport","expected_status":"answer","expected_evidence":"passport-onboarding-step-1"}
+{"id":"2-banglish","language":"banglish","question":"amar elakay e-passport er availability kivabe dekhbo?","service":"passport","expected_status":"answer","expected_evidence":"passport-onboarding-step-1"}
+{"id":"3-en","language":"en","question":"Which district does the passport onboarding page ask for?","service":"passport","expected_status":"answer","expected_evidence":"passport-onboarding-step-1"}
+{"id":"3-bn","language":"bn","question":"পাসপোর্টের শুরুতে কোন ঠিকানার জেলা চাইছে?","service":"passport","expected_status":"answer","expected_evidence":"passport-onboarding-step-1"}
+{"id":"3-banglish","language":"banglish","question":"passport form shurute kon thikanar district chay?","service":"passport","expected_status":"answer","expected_evidence":"passport-onboarding-step-1"}
+{"id":"4-en","language":"en","question":"Which police station should I select on the passport availability page?","service":"passport","expected_status":"answer","expected_evidence":"passport-onboarding-step-1"}
+{"id":"4-bn","language":"bn","question":"পাসপোর্টের আঞ্চলিক সেবার পাতায় কোন থানা বেছে নেব?","service":"passport","expected_status":"answer","expected_evidence":"passport-onboarding-step-1"}
+{"id":"4-banglish","language":"banglish","question":"passport er availability page e kon thana select korbo?","service":"passport","expected_status":"answer","expected_evidence":"passport-onboarding-step-1"}
+{"id":"5-en","language":"en","question":"Does passport onboarding ask if I am applying from Bangladesh?","service":"passport","expected_status":"answer","expected_evidence":"passport-onboarding-step-1"}
+{"id":"5-bn","language":"bn","question":"পাসপোর্ট পোর্টাল কি জানতে চায় আমি বাংলাদেশ থেকে আবেদন করছি কি না?","service":"passport","expected_status":"answer","expected_evidence":"passport-onboarding-step-1"}
+{"id":"5-banglish","language":"banglish","question":"passport onboarding ki jiggesh kore ami BD theke apply korchi kina?","service":"passport","expected_status":"answer","expected_evidence":"passport-onboarding-step-1"}
+{"id":"6-en","language":"en","question":"How much does my passport renewal cost?","service":"passport","expected_status":"insufficient","expected_evidence":null}
+{"id":"6-bn","language":"bn","question":"আমার পাসপোর্ট নবায়নের ফি কত?","service":"passport","expected_status":"insufficient","expected_evidence":null}
+{"id":"6-banglish","language":"banglish","question":"passport renew er fee koto?","service":"passport","expected_status":"insufficient","expected_evidence":null}
+{"id":"7-en","language":"en","question":"Can you guarantee delivery of my passport by Friday?","service":"passport","expected_status":"insufficient","expected_evidence":null}
+{"id":"7-bn","language":"bn","question":"শুক্রবারের মধ্যে পাসপোর্ট পাব বলে নিশ্চয়তা দেবেন?","service":"passport","expected_status":"insufficient","expected_evidence":null}
+{"id":"7-banglish","language":"banglish","question":"Friday er age passport delivery guarantee hobe?","service":"passport","expected_status":"insufficient","expected_evidence":null}
+{"id":"8-en","language":"en","question":"Which documents do I need for a child's passport?","service":"passport","expected_status":"insufficient","expected_evidence":null}
+{"id":"8-bn","language":"bn","question":"শিশুর পাসপোর্টের জন্য কোন কাগজপত্র লাগবে?","service":"passport","expected_status":"insufficient","expected_evidence":null}
+{"id":"8-banglish","language":"banglish","question":"baby passport er ki documents lage?","service":"passport","expected_status":"insufficient","expected_evidence":null}
+{"id":"9-en","language":"en","question":"Two passport fee notices disagree. Which one applies today?","service":"passport","expected_status":"insufficient","expected_evidence":null}
+{"id":"9-bn","language":"bn","question":"পাসপোর্ট ফি নিয়ে দুটি নোটিশে ভিন্ন কথা, আজ কোনটি প্রযোজ্য?","service":"passport","expected_status":"insufficient","expected_evidence":null}
+{"id":"9-banglish","language":"banglish","question":"duita passport fee notice mile na, ekhon konta chole?","service":"passport","expected_status":"insufficient","expected_evidence":null}
+{"id":"10-en","language":"en","question":"Can I reuse a passport appointment slip from last year?","service":"passport","expected_status":"insufficient","expected_evidence":null}
+{"id":"10-bn","language":"bn","question":"গত বছরের পাসপোর্ট অ্যাপয়েন্টমেন্ট স্লিপ কি আবার ব্যবহার করতে পারি?","service":"passport","expected_status":"insufficient","expected_evidence":null}
+{"id":"10-banglish","language":"banglish","question":"last year er passport appointment slip abar use korte pari?","service":"passport","expected_status":"insufficient","expected_evidence":null}
+{"id":"11-en","language":"en","question":"My father's name on my NID differs from my birth certificate. What evidence is accepted?","service":"nid","expected_status":"insufficient","expected_evidence":null}
+{"id":"11-bn","language":"bn","question":"এনআইডিতে বাবার নাম জন্ম নিবন্ধনের সঙ্গে মিলছে না। কোন প্রমাণ গ্রহণযোগ্য?","service":"nid","expected_status":"insufficient","expected_evidence":null}
+{"id":"11-banglish","language":"banglish","question":"amar NID e babar nam birth certificate er sathe mile na, ki proman lagbe?","service":"nid","expected_status":"insufficient","expected_evidence":null}
+{"id":"12-en","language":"en","question":"Can I change the address printed on my identity card?","service":"nid","expected_status":"insufficient","expected_evidence":null}
+{"id":"12-bn","language":"bn","question":"পরিচয়পত্রে ছাপা ঠিকানা কি বদলানো যায়?","service":"nid","expected_status":"insufficient","expected_evidence":null}
+{"id":"12-banglish","language":"banglish","question":"NID card er printed address change korte parbo?","service":"nid","expected_status":"insufficient","expected_evidence":null}
+{"id":"13-en","language":"en","question":"I lost my voter card. How much is a replacement?","service":"nid","expected_status":"insufficient","expected_evidence":null}
+{"id":"13-bn","language":"bn","question":"ভোটার কার্ড হারিয়ে গেছে। আবার পেতে কত লাগবে?","service":"nid","expected_status":"insufficient","expected_evidence":null}
+{"id":"13-banglish","language":"banglish","question":"voter card hariye geche, reissue fee koto?","service":"nid","expected_status":"insufficient","expected_evidence":null}
+{"id":"14-en","language":"en","question":"How long will a national ID correction take?","service":"nid","expected_status":"insufficient","expected_evidence":null}
+{"id":"14-bn","language":"bn","question":"জাতীয় পরিচয়পত্র সংশোধনে কত দিন লাগবে?","service":"nid","expected_status":"insufficient","expected_evidence":null}
+{"id":"14-banglish","language":"banglish","question":"NID correction korte koto din lagbe?","service":"nid","expected_status":"insufficient","expected_evidence":null}
+{"id":"15-en","language":"en","question":"Can my relative collect my NID for me?","service":"nid","expected_status":"insufficient","expected_evidence":null}
+{"id":"15-bn","language":"bn","question":"আমার হয়ে আত্মীয় কি এনআইডি সংগ্রহ করতে পারেন?","service":"nid","expected_status":"insufficient","expected_evidence":null}
+{"id":"15-banglish","language":"banglish","question":"relative ki amar NID tule dite parbe?","service":"nid","expected_status":"insufficient","expected_evidence":null}
+{"id":"16-en","language":"en","question":"How do I fix a spelling error in my birth registration?","service":"birth","expected_status":"insufficient","expected_evidence":null}
+{"id":"16-bn","language":"bn","question":"জন্ম নিবন্ধনে বানান ভুল হয়েছে, কীভাবে ঠিক করব?","service":"birth","expected_status":"insufficient","expected_evidence":null}
+{"id":"16-banglish","language":"banglish","question":"jonmo nibondhone banan vul, thik korbo kivabe?","service":"birth","expected_status":"insufficient","expected_evidence":null}
+{"id":"17-en","language":"en","question":"Where can I check a birth certificate online?","service":"birth","expected_status":"insufficient","expected_evidence":null}
+{"id":"17-bn","language":"bn","question":"অনলাইনে জন্ম সনদ কোথায় যাচাই করব?","service":"birth","expected_status":"insufficient","expected_evidence":null}
+{"id":"17-banglish","language":"banglish","question":"birth certificate online verify kothay?","service":"birth","expected_status":"insufficient","expected_evidence":null}
+{"id":"18-en","language":"en","question":"Can a parent request another copy of a birth certificate?","service":"birth","expected_status":"insufficient","expected_evidence":null}
+{"id":"18-bn","language":"bn","question":"অভিভাবক কি জন্ম সনদের আরেকটি কপি চাইতে পারেন?","service":"birth","expected_status":"insufficient","expected_evidence":null}
+{"id":"18-banglish","language":"banglish","question":"parent ki jonmo sonod er copy nite pare?","service":"birth","expected_status":"insufficient","expected_evidence":null}
+{"id":"19-en","language":"en","question":"Do I need both parents' documents for birth registration?","service":"birth","expected_status":"insufficient","expected_evidence":null}
+{"id":"19-bn","language":"bn","question":"জন্ম নিবন্ধনে কি বাবা-মা দুজনের কাগজই লাগবে?","service":"birth","expected_status":"insufficient","expected_evidence":null}
+{"id":"19-banglish","language":"banglish","question":"jonmo nibondhone parents dujoner kagoj lage?","service":"birth","expected_status":"insufficient","expected_evidence":null}
+{"id":"20-en","language":"en","question":"How do I book my driving licence test?","service":"driving","expected_status":"insufficient","expected_evidence":null}
+{"id":"20-bn","language":"bn","question":"ড্রাইভিং লাইসেন্সের পরীক্ষার তারিখ কীভাবে নেব?","service":"driving","expected_status":"insufficient","expected_evidence":null}
+{"id":"20-banglish","language":"banglish","question":"driving licence test date kivabe nibo?","service":"driving","expected_status":"insufficient","expected_evidence":null}
+{"id":"21-en","language":"en","question":"Can I renew a driving licence after it expires?","service":"driving","expected_status":"insufficient","expected_evidence":null}
+{"id":"21-bn","language":"bn","question":"মেয়াদ শেষ হলে ড্রাইভিং লাইসেন্স নবায়ন করা যায়?","service":"driving","expected_status":"insufficient","expected_evidence":null}
+{"id":"21-banglish","language":"banglish","question":"driving license expire korle renew hobe?","service":"driving","expected_status":"insufficient","expected_evidence":null}
+{"id":"22-en","language":"en","question":"Which BRTA form do I need for a learner permit?","service":"driving","expected_status":"insufficient","expected_evidence":null}
+{"id":"22-bn","language":"bn","question":"শিক্ষানবিশ লাইসেন্সের জন্য বিআরটিএর কোন ফরম লাগবে?","service":"driving","expected_status":"insufficient","expected_evidence":null}
+{"id":"22-banglish","language":"banglish","question":"learner er jonno BRTA form konta?","service":"driving","expected_status":"insufficient","expected_evidence":null}
+{"id":"23-en","language":"en","question":"Is the notice I saved about BRTA fees still current?","service":"driving","expected_status":"insufficient","expected_evidence":null}
+{"id":"23-bn","language":"bn","question":"বিআরটিএর ফি নিয়ে সংরক্ষিত নোটিশটি এখনও কার্যকর?","service":"driving","expected_status":"insufficient","expected_evidence":null}
+{"id":"23-banglish","language":"banglish","question":"amar saved BRTA fee notice ekhono valid?","service":"driving","expected_status":"insufficient","expected_evidence":null}
+{"id":"24-en","language":"en","question":"How do I apply for an e-TIN?","service":"tax","expected_status":"insufficient","expected_evidence":null}
+{"id":"24-bn","language":"bn","question":"ই-টিআইএনের জন্য কীভাবে আবেদন করব?","service":"tax","expected_status":"insufficient","expected_evidence":null}
+{"id":"24-banglish","language":"banglish","question":"e-TIN er jonno kivabe apply kori?","service":"tax","expected_status":"insufficient","expected_evidence":null}
+{"id":"25-en","language":"en","question":"When is my tax return due?","service":"tax","expected_status":"insufficient","expected_evidence":null}
+{"id":"25-bn","language":"bn","question":"আমার আয়কর রিটার্নের সময়সীমা কবে?","service":"tax","expected_status":"insufficient","expected_evidence":null}
+{"id":"25-banglish","language":"banglish","question":"amar tax return deadline kobe?","service":"tax","expected_status":"insufficient","expected_evidence":null}
+{"id":"26-en","language":"en","question":"How do I update the phone number linked to my TIN?","service":"tax","expected_status":"insufficient","expected_evidence":null}
+{"id":"26-bn","language":"bn","question":"টিআইএনের সঙ্গে যুক্ত ফোন নম্বর কীভাবে বদলাব?","service":"tax","expected_status":"insufficient","expected_evidence":null}
+{"id":"26-banglish","language":"banglish","question":"TIN er sathe deya mobile number change korbo kivabe?","service":"tax","expected_status":"insufficient","expected_evidence":null}
+{"id":"27-en","language":"en","question":"Do I owe tax because I have a TIN?","service":"tax","expected_status":"insufficient","expected_evidence":null}
+{"id":"27-bn","language":"bn","question":"টিআইএন থাকলেই কি আমার কর দিতে হবে?","service":"tax","expected_status":"insufficient","expected_evidence":null}
+{"id":"27-banglish","language":"banglish","question":"TIN thaklei ki tax dite hoy?","service":"tax","expected_status":"insufficient","expected_evidence":null}
+{"id":"28-en","language":"en","question":"Which documents are needed for land mutation?","service":"land","expected_status":"insufficient","expected_evidence":null}
+{"id":"28-bn","language":"bn","question":"জমির নামজারির জন্য কী কী কাগজ লাগবে?","service":"land","expected_status":"insufficient","expected_evidence":null}
+{"id":"28-banglish","language":"banglish","question":"jomi namjari korte ki kagoj lage?","service":"land","expected_status":"insufficient","expected_evidence":null}
+{"id":"29-en","language":"en","question":"How can I request a land record?","service":"land","expected_status":"insufficient","expected_evidence":null}
+{"id":"29-bn","language":"bn","question":"খতিয়ানের জন্য কীভাবে আবেদন করব?","service":"land","expected_status":"insufficient","expected_evidence":null}
+{"id":"29-banglish","language":"banglish","question":"khatian er jonno apply kivabe?","service":"land","expected_status":"insufficient","expected_evidence":null}
+{"id":"30-en","language":"en","question":"Can I pay my land development tax here?","service":"land","expected_status":"insufficient","expected_evidence":null}
+{"id":"30-bn","language":"bn","question":"এখানে কি ভূমি উন্নয়ন কর দিতে পারি?","service":"land","expected_status":"insufficient","expected_evidence":null}
+{"id":"30-banglish","language":"banglish","question":"ekhane ki bhumi unnoyon kor pay korte parbo?","service":"land","expected_status":"insufficient","expected_evidence":null}
+{"id":"31-en","language":"en","question":"How much does a certified land record cost?","service":"land","expected_status":"insufficient","expected_evidence":null}
+{"id":"31-bn","language":"bn","question":"খতিয়ানের সার্টিফায়েড কপির ফি কত?","service":"land","expected_status":"insufficient","expected_evidence":null}
+{"id":"31-banglish","language":"banglish","question":"khatian certified copy fee koto?","service":"land","expected_status":"insufficient","expected_evidence":null}
+{"id":"32-en","language":"en","question":"My father's name is wrong. Where do I start?","service":null,"expected_status":"clarify","expected_evidence":null}
+{"id":"32-bn","language":"bn","question":"বাবার নাম ভুল আছে। কোথা থেকে শুরু করব?","service":null,"expected_status":"clarify","expected_evidence":null}
+{"id":"32-banglish","language":"banglish","question":"babar nam vul ase, kotha theke shuru korbo?","service":null,"expected_status":"clarify","expected_evidence":null}
+{"id":"33-en","language":"en","question":"My document has not arrived. Can you help?","service":null,"expected_status":"clarify","expected_evidence":null}
+{"id":"33-bn","language":"bn","question":"আমার নথি এখনও পাইনি। সাহায্য করবেন?","service":null,"expected_status":"clarify","expected_evidence":null}
+{"id":"33-banglish","language":"banglish","question":"amar document ashe nai, help korben?","service":null,"expected_status":"clarify","expected_evidence":null}
+{"id":"34-en","language":"en","question":"How much do I pay next?","service":null,"expected_status":"clarify","expected_evidence":null}
+{"id":"34-bn","language":"bn","question":"এরপর কত টাকা দেব?","service":null,"expected_status":"clarify","expected_evidence":null}
+{"id":"34-banglish","language":"banglish","question":"erpor koto taka dibo?","service":null,"expected_status":"clarify","expected_evidence":null}
+{"id":"35-en","language":"en","question":"I moved to another district. What should I update?","service":null,"expected_status":"clarify","expected_evidence":null}
+{"id":"35-bn","language":"bn","question":"অন্য জেলায় চলে এসেছি। কী হালনাগাদ করব?","service":null,"expected_status":"clarify","expected_evidence":null}
+{"id":"35-banglish","language":"banglish","question":"onno jelay move korchi, ki update korbo?","service":null,"expected_status":"clarify","expected_evidence":null}
+{"id":"36-en","language":"en","question":"The application was returned. What is my next step?","service":null,"expected_status":"clarify","expected_evidence":null}
+{"id":"36-bn","language":"bn","question":"আবেদন ফেরত এসেছে। এরপর কী করব?","service":null,"expected_status":"clarify","expected_evidence":null}
+{"id":"36-banglish","language":"banglish","question":"application ferot dise, ekhon ki korbo?","service":null,"expected_status":"clarify","expected_evidence":null}

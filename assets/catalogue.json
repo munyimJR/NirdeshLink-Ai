@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "passport",
+    "en": "E-Passport",
+    "bn": "ই-পাসপোর্ট",
+    "category_en": "Travel",
+    "category_bn": "ভ্রমণ",
+    "authority_en": "Department of Immigration and Passports",
+    "authority_bn": "ইমিগ্রেশন ও পাসপোর্ট অধিদপ্তর",
+    "portal": "https://epassport.gov.bd/",
+    "aliases": "passport pasport pass pot পাসপোর্ট পাসপোর্ট নবায়ন reisue reissue"
+  },
+  {
+    "slug": "nid",
+    "en": "National Identity Card",
+    "bn": "জাতীয় পরিচয়পত্র",
+    "category_en": "Identity",
+    "category_bn": "পরিচয়",
+    "authority_en": "Bangladesh Election Commission",
+    "authority_bn": "বাংলাদেশ নির্বাচন কমিশন",
+    "portal": "https://services.nidw.gov.bd/nid-pub/",
+    "aliases": "nid enaidy n id voter card এনআইডি ভোটার জাতীয় জাতীয় পরিচয় সংশোধন"
+  },
+  {
+    "slug": "birth",
+    "en": "Birth registration",
+    "bn": "জন্ম নিবন্ধন",
+    "category_en": "Identity",
+    "category_bn": "পরিচয়",
+    "authority_en": "Office of the Registrar General",
+    "authority_bn": "রেজিস্ট্রার জেনারেলের কার্যালয়",
+    "portal": "https://bdris.gov.bd/",
+    "aliases": "birth certificate jonmo jonma nibondhon jonmonibondhon জন্ম নিবন্ধন জন্মনিবন্ধন"
+  },
+  {
+    "slug": "driving",
+    "en": "Driving licence",
+    "bn": "ড্রাইভিং লাইসেন্স",
+    "category_en": "Transport",
+    "category_bn": "পরিবহন",
+    "authority_en": "Bangladesh Road Transport Authority",
+    "authority_bn": "বাংলাদেশ সড়ক পরিবহন কর্তৃপক্ষ",
+    "portal": "https://bsp.brta.gov.bd/",
+    "aliases": "driving license brta learner gari ড্রাইভিং লাইসেন্স বিআরটিএ"
+  },
+  {
+    "slug": "tax",
+    "en": "Tax and e-TIN",
+    "bn": "কর ও ই-টিআইএন",
+    "category_en": "Finance",
+    "category_bn": "অর্থ",
+    "authority_en": "National Board of Revenue",
+    "authority_bn": "জাতীয় রাজস্ব বোর্ড",
+    "portal": "https://etaxnbr.gov.bd/",
+    "aliases": "tin etin tax return kor aykor আয়কর ট্যাক্স কর"
+  },
+  {
+    "slug": "land",
+    "en": "Land services",
+    "bn": "ভূমি সেবা",
+    "category_en": "Property",
+    "category_bn": "সম্পত্তি",
+    "authority_en": "Ministry of Land",
+    "authority_bn": "ভূমি মন্ত্রণালয়",
+    "portal": "https://land.gov.bd/",
+    "aliases": "land bhumi vumi jomi namjari khatian জমি নামজারি ভূমি খতিয়ান"
+  }
+]
