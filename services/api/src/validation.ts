@@ -81,6 +81,11 @@ export const chatSchema = z.object({
     .max(8)
     .default([]),
 });
+export const reconfirmSchema = z.object({
+  entity: z.enum(["document", "video"]),
+  id: z.uuid(),
+  available: z.boolean().default(false),
+});
 export const pageSchema = z.object({
   limit: z.coerce.number().int().min(1).max(100).default(50),
   offset: z.coerce.number().int().min(0).default(0),

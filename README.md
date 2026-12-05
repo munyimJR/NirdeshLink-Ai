@@ -43,6 +43,7 @@ These were taken without a backend connection, so live content shows as unavaila
 
 - Manage services, official sources, documents and videos.
 - Review queue with comparison against the published version.
+- Expiring soon list, so guides and videos can be reconfirmed before they leave the app.
 - Separate admin, editor and reviewer roles, with an audit history.
 - Source monitoring for HTML, PDF and JSON, with human approval before publication.
 
@@ -125,11 +126,13 @@ For a physical phone, point API_BASE_URL at a reachable HTTPS gateway. The local
 | INTERNAL_KEY | Same 32+ character secret on the API, monitor and private AI service. |
 | DATABASE_URL | PostgreSQL/Supabase connection for deployment. Local development defaults to SQLite in database/local.sqlite. |
 | AI_URL, GATEWAY_URL, CORS_ORIGINS | Private inference URL, monitor gateway and allowed browser origins. |
+| TRUST_PROXY | Number of reverse proxies in front of the gateway, for example `1`, or a list of proxy addresses. Rate limits then count each guest by their own address. Leave it empty without a proxy and never set `true`. Docker Compose defaults it to `1`. |
 | PROVIDER_BASE_URL, PROVIDER_API_KEY, LLM_MODEL | Hosted or self-hosted OpenAI-compatible inference. A localhost model can operate without an API key. |
 | LLM_ANSWER_MODE | `extractive` asks the model to select reviewed wording. The general generation path checks each claim's passage ID and supporting quotation. |
 | EMBEDDING_MODEL, E5_MODEL_DIR | PostgreSQL semantic index model identifier and optional local E5 directory. Set the same identifier for gateway and monitor. Without E5_MODEL_DIR the adapter uses the configured embeddings API. |
 | ASR_MODEL, TTS_MODEL, TTS_VOICE | Hosted transcription and speech synthesis. WHISPER_MODEL_DIR and TTS_BACKEND=espeak enable the offline development alternatives. |
 | MIN_VECTOR_SIMILARITY | Optional PostgreSQL semantic match threshold. Default 0.8. |
+| REVIEW_WINDOW_DAYS | Days a guide or video stays public after its last review or playback check. Default 90, from 1 to 365. Reviewers renew items from the console's Expiring soon tab. |
 | POSTGRES_PASSWORD, COMPOSE_DATABASE_URL | Required by Docker Compose only. |
 | YOUTUBE_API_KEY | Optional for manual curation. Required for scheduled YouTube availability checks. |
 | VITE_API_BASE_URL, API_BASE_URL | Set gateway origin at build time for admin and Flutter respectively. |

@@ -5,6 +5,7 @@ import {
   videoSchema,
   chatSchema,
   documentSchema,
+  reconfirmSchema,
 } from "./validation.js";
 export function contract() {
   const string = { type: "string" },
@@ -16,6 +17,7 @@ export function contract() {
     Video: z.toJSONSchema(videoSchema),
     Question: z.toJSONSchema(chatSchema),
     Document: z.toJSONSchema(documentSchema),
+    Reconfirm: z.toJSONSchema(reconfirmSchema),
   };
   const json = (schema: unknown) => ({ "application/json": { schema } });
   for (const [method, path, summary, model] of [
@@ -48,6 +50,12 @@ export function contract() {
     ["get", "/admin/documents/{id}/chunks", "Inspect extracted passages"],
     ["post", "/admin/videos", "Submit a tutorial", "Video"],
     ["post", "/admin/review", "Approve or reject a submission"],
+    [
+      "post",
+      "/admin/reconfirm",
+      "Renew a published guide or video before it expires",
+      "Reconfirm",
+    ],
   ]) {
     const params: any[] = [...path.matchAll(/\{(\w+)\}/g)].map((m) => ({
       in: "path",
