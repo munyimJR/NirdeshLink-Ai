@@ -15,7 +15,9 @@ The passport seed omits fees, document requirements and time estimates. Confirm 
 
 ## Monitoring and publication
 
-Register an HTTPS government URL with its service, authority and retrieval method. Start the monitor or import text manually with its page or section locator and publication date. The monitor respects robots rules, uses bounded downloads and queues text changes with a content hash. An unchanged snapshot does not create another revision. Inspect page boundaries, headings, conditions and table cells in the console. Supply a reviewed translation for each language before approving.
+Register an HTTPS government URL with its service, authority and retrieval method. Start the monitor or import text manually with its page or section locator and publication date. The monitor respects robots rules, uses bounded downloads and queues text changes with a content hash. It follows up to three redirects, such as http to https or a `www` prefix, but only while every hop stays on an HTTPS `.gov.bd` host whose robots.txt allows the page. A redirect anywhere else marks the source as blocked. An unchanged snapshot does not create another revision. Inspect page boundaries, headings, conditions and table cells in the console. Supply a reviewed translation for each language before approving.
+
+The monitor runs once a day. After a failed run it retries in 5 minutes and doubles the wait each time, up to 6 hours, because every run crawls every source. A YouTube API error, such as an exhausted quota, skips that video check and leaves availability unchanged. It does not repeat the run.
 
 Approval atomically supersedes the previous version of that source section. Unapproved snapshots cannot enter RAG. A guide stays public for 90 days after its last review, and a video for 90 days after its last playback check. Set `REVIEW_WINDOW_DAYS` (1 to 365) to change that. An item that lapses disappears from the app and the assistant stops citing it.
 

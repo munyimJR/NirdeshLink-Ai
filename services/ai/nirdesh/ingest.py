@@ -3,7 +3,7 @@ import hashlib
 import io
 import json
 import os
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 
 import httpx
@@ -15,6 +15,10 @@ from .providers import CompatibleProvider, ProviderUnavailable
 
 AGENT = "NirdeshLinkMonitor/0.1"
 MAX_BYTES = 4_000_000
+MAX_REDIRECTS = 3
+# After a failed run wait 5 minutes, doubling each time up to 6 hours.
+RETRY_FIRST = 300
+RETRY_CAP = 21600
 # Expected failures of one source or passage: network, parsing or provider.
 ITEM_ERRORS = (
     httpx.HTTPError,
@@ -34,6 +38,32 @@ class ManualReview(Exception):
 
 class Disallowed(Exception):
     pass
+
+
+class Redirected(Exception):
+    def __init__(self, location):
+        super().__init__(location)
+        self.location = location
+
+
+def official(url):
+    """Only HTTPS pages on a Bangladesh government domain may be fetched."""
+    try:
+        parts = urlsplit(url)
+        return (
+            parts.scheme == "https"
+            and (parts.hostname or "").endswith(".gov.bd")
+            and not parts.username
+            and not parts.password
+            and not parts.port
+        )
+    except ValueError:
+        return False
+
+
+def retry_delay(failures):
+    """Seconds to wait after this many failed runs in a row."""
+    return min(RETRY_FIRST * 2 ** min(failures - 1, 16), RETRY_CAP)
 
 
 def extract(data: bytes, kind: str):
@@ -80,9 +110,14 @@ def extract(data: bytes, kind: str):
     return text.strip()
 
 
-async def bounded_fetch(client, url, limit):
+async def bounded_fetch(client, url, limit, follow=False):
     async with client.stream("GET", url, headers={"User-Agent": AGENT}) as response:
-        if response.status_code in (401, 403, 429) or response.is_redirect:
+        if response.is_redirect:
+            location = response.headers.get("location")
+            if follow and location:
+                raise Redirected(location)
+            raise Disallowed()
+        if response.status_code in (401, 403, 429):
             raise Disallowed()
         response.raise_for_status()
         result = bytearray()
@@ -93,18 +128,9 @@ async def bounded_fetch(client, url, limit):
         return bytes(result)
 
 
-async def fetch_source(client, source):
-    url = source["url"]
-    parts = urlsplit(url)
-    if (
-        parts.scheme != "https"
-        or not (parts.hostname or "").endswith(".gov.bd")
-        or parts.username
-        or parts.password
-        or parts.port
-    ):
-        raise Disallowed()
-    robots_url = f"https://{parts.netloc}/robots.txt"
+async def wait_for_robots(client, url):
+    """Honour the host's robots.txt and crawl delay before fetching a page."""
+    robots_url = f"https://{urlsplit(url).netloc}/robots.txt"
     rules = RobotFileParser()
     try:
         robots = await bounded_fetch(client, robots_url, 524288)
@@ -119,7 +145,62 @@ async def fetch_source(client, source):
     if delay > 120:
         raise ManualReview()
     await asyncio.sleep(delay)
-    return extract(await bounded_fetch(client, url, MAX_BYTES), source["kind"])
+
+
+async def fetch_source(client, source):
+    url = source["url"]
+    # Official pages often redirect (http to https, www, a trailing slash).
+    # Follow a few hops, but vet each one exactly like the first, so a redirect
+    # can neither leave the government domains nor skip a host's robots rules.
+    for _ in range(MAX_REDIRECTS + 1):
+        if not official(url):
+            raise Disallowed()
+        await wait_for_robots(client, url)
+        try:
+            data = await bounded_fetch(client, url, MAX_BYTES, follow=True)
+        except Redirected as redirect:
+            url = urljoin(url, redirect.location)
+            continue
+        return extract(data, source["kind"])
+    raise Disallowed()
+
+
+async def check_videos(public, post, key, videos):
+    for start in range(0, len(videos), 50):
+        group = videos[start : start + 50]
+        try:
+            # Keep credentials in headers and disable access logging for the worker.
+            res = await public.get(
+                "https://www.googleapis.com/youtube/v3/videos",
+                params={
+                    "part": "status",
+                    "id": ",".join(v["youtube_id"] for v in group),
+                },
+                headers={"X-Goog-Api-Key": key},
+            )
+            res.raise_for_status()
+            available = {
+                v["id"]
+                for v in res.json()["items"]
+                if v["status"].get("privacyStatus") in ("public", "unlisted")
+                and v["status"].get("uploadStatus") == "processed"
+            }
+        except ITEM_ERRORS as e:
+            # An exhausted quota or an outage must not fail the run: that would
+            # crawl every government source again minutes later. Leave the
+            # recorded availability as it was and try again on the next run.
+            print("Video check failed:", type(e).__name__, flush=True)
+            return
+        for item in group:
+            await post(
+                "video",
+                {
+                    "id": item["id"],
+                    "availability": "available"
+                    if item["youtube_id"] in available
+                    else "unavailable",
+                },
+            )
 
 
 async def monitor_once():
@@ -182,48 +263,25 @@ async def monitor_once():
                 break
         key = os.getenv("YOUTUBE_API_KEY")
         if key:
-            for start in range(0, len(work["videos"]), 50):
-                group = work["videos"][start : start + 50]
-                # Keep credentials in headers and disable access logging for the worker.
-                res = await public.get(
-                    "https://www.googleapis.com/youtube/v3/videos",
-                    params={
-                        "part": "status",
-                        "id": ",".join(v["youtube_id"] for v in group),
-                    },
-                    headers={"X-Goog-Api-Key": key},
-                )
-                res.raise_for_status()
-                available = {
-                    v["id"]
-                    for v in res.json()["items"]
-                    if v["status"].get("privacyStatus") in ("public", "unlisted")
-                    and v["status"].get("uploadStatus") == "processed"
-                }
-                for item in group:
-                    await post(
-                        "video",
-                        {
-                            "id": item["id"],
-                            "availability": "available"
-                            if item["youtube_id"] in available
-                            else "unavailable",
-                        },
-                    )
+            await check_videos(public, post, key, work["videos"])
 
 
 async def main():
     import sys
 
+    failures = 0
     while True:
         try:
             await monitor_once()
         except (httpx.HTTPError, ValueError, OSError, RuntimeError, KeyError) as exc:
+            failures += 1
             print("Monitor run failed:", type(exc).__name__, flush=True)
             if "--once" in sys.argv:
                 raise SystemExit(1) from None
-            await asyncio.sleep(300)
+            # A run crawls every source, so wait longer after each repeat.
+            await asyncio.sleep(retry_delay(failures))
             continue
+        failures = 0
         if "--once" in sys.argv:
             return
         await asyncio.sleep(86400)
