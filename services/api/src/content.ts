@@ -9,7 +9,17 @@ import {
 } from "./validation.js";
 
 export const active = "v.status='approved' AND v.reviewed_at>=? AND NOT EXISTS (SELECT 1 FROM source_options opt WHERE opt.source_id=v.source_id AND opt.enabled=0)";
-export const cutoff = () => new Date(Date.now() - 90 * 86400000).toISOString();
+// How long approved content stays public after its last human review.
+export function reviewWindowDays() {
+  const raw = process.env.REVIEW_WINDOW_DAYS?.trim();
+  if (!raw) return 90;
+  const days = Number(raw);
+  if (!/^\d+$/.test(raw) || days < 1 || days > 365)
+    throw Error("REVIEW_WINDOW_DAYS must be a whole number from 1 to 365");
+  return days;
+}
+export const cutoff = () =>
+  new Date(Date.now() - reviewWindowDays() * 86400000).toISOString();
 export const guideRows =
   "SELECT v.*,s.title,s.authority,s.url,s.service FROM versions v JOIN official_sources s ON s.id=v.source_id";
 export const visibleVideos =
@@ -182,6 +192,34 @@ export async function review(
   ]);
   await audit(q, entity, key, action, actor);
   return { id: key, status: action };
+}
+// Renews a published guide or video for another review window. It records that
+// a person checked the source again; it never changes the published text.
+export async function reconfirm(
+  q: Query,
+  entity: "document" | "video",
+  key: string,
+  actor: string,
+  available: boolean,
+) {
+  const table = entity === "document" ? "versions" : "videos";
+  const [row] = await q("SELECT * FROM " + table + " WHERE id=?", [key]);
+  if (!row) throw new Problem(404, "Unknown submission");
+  if (row.status !== "approved")
+    throw new Problem(409, "Only a published item can be reconfirmed");
+  const at = now();
+  if (entity === "video") {
+    if (!available)
+      throw new Problem(422, "Confirm that the video plays on YouTube");
+    await q(
+      "UPDATE videos SET availability='available',checked_at=?,reviewed_at=? WHERE id=?",
+      [at, at, key],
+    );
+  } else {
+    await q("UPDATE versions SET reviewed_at=? WHERE id=?", [at, key]);
+  }
+  await audit(q, entity, key, "reconfirmed", actor);
+  return { id: key, status: "approved", reviewed_at: at };
 }
 export async function workspace(q: Query) {
   const result: Record<string, Row[]> = {};

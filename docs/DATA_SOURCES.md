@@ -17,7 +17,11 @@ The passport seed omits fees, document requirements and time estimates. Confirm 
 
 Register an HTTPS government URL with its service, authority and retrieval method. Start the monitor or import text manually with its page or section locator and publication date. The monitor respects robots rules, uses bounded downloads and queues text changes with a content hash. An unchanged snapshot does not create another revision. Inspect page boundaries, headings, conditions and table cells in the console. Supply a reviewed translation for each language before approving.
 
-Approval atomically supersedes the previous version of that source section. Unapproved snapshots cannot enter RAG. The default public review window is 90 days. A reviewer can renew an expired guide by reimporting and reviewing it. Video approval requires a playback check. Scheduled YouTube Data API checks suppress unavailable videos. Candidate and expired records remain in editorial history.
+Approval atomically supersedes the previous version of that source section. Unapproved snapshots cannot enter RAG. A guide stays public for 90 days after its last review, and a video for 90 days after its last playback check. Set `REVIEW_WINDOW_DAYS` (1 to 365) to change that. An item that lapses disappears from the app and the assistant stops citing it.
+
+The console's **Expiring soon** tab lists everything that has lapsed or lapses within 14 days. A reviewer renews an item there after checking the official source again. Nothing is reimported and the published text does not change. The monitor never renews content, because an unchanged page does not show that a person has read it again. Approvals made together lapse together, so spread large batches out.
+
+Video approval requires a playback check. Scheduled YouTube Data API checks suppress unavailable videos, but they do not extend the window, so reconfirm videos in the console too. Candidate and expired records remain in editorial history.
 
 ## Content pack, captured 1 December 2026
 

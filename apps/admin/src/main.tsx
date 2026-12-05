@@ -8,6 +8,7 @@ import {
   needsAttention,
   published,
   describeTarget,
+  expiring,
 } from "./access.mjs";
 import { RecordForm, type Workspace, type Row } from "./forms";
 import "./style.css";
@@ -21,6 +22,7 @@ const tabs = [
   "Sources",
   "Documents",
   "Review queue",
+  "Expiring soon",
   "Videos",
   "History",
 ] as const;
@@ -136,6 +138,21 @@ function App() {
       setNotice("Decision recorded.");
     });
   const checks = latestChecks(ws.checks) as Map<string, Row>;
+  const soon = expiring(ws) as Record<string, any>[];
+  const reconfirm = (r: Record<string, any>) =>
+    run(async () => {
+      await request("reconfirm", {
+        id: r.id,
+        entity: r.entity,
+        available: r.entity === "video",
+      });
+      await refresh();
+      setNotice(
+        "Reconfirmed. It stays public for another " +
+          ws.window_days +
+          " days.",
+      );
+    });
   return (
     <div className="layout">
       <aside>
@@ -150,6 +167,9 @@ function App() {
               {t}
               {t === "Review queue" && pending.length > 0 && (
                 <b>{pending.length}</b>
+              )}
+              {t === "Expiring soon" && soon.length > 0 && (
+                <b>{soon.length}</b>
               )}
             </button>
           ))}
@@ -203,6 +223,7 @@ function App() {
             <div className="metrics">
               {[
                 [pending.length, "Awaiting review", "Review queue"],
+                [soon.length, "Expiring within 14 days", "Expiring soon"],
                 [ws.sources.length, "Official sources", "Sources"],
                 [
                   needsAttention(ws.checks).length,
@@ -375,6 +396,58 @@ function App() {
                         Reject
                       </button>
                     </div>
+                  </form>
+                )}
+              </article>
+            ))
+          ))}
+        {tab === "Expiring soon" &&
+          (soon.length === 0 ? (
+            <article>
+              Nothing expires within 14 days. Guides and videos stay public for{" "}
+              {ws.window_days} days after their last review.
+            </article>
+          ) : (
+            soon.map((r) => (
+              <article key={r.entity + r.id}>
+                <small>
+                  {r.entity} · {r.service} · {r.section || r.topic}
+                </small>
+                <h2>{r.title}</h2>
+                <p>
+                  {r.expired
+                    ? "Expired " +
+                      new Date(r.expires_at).toLocaleDateString() +
+                      " · hidden from the app until reconfirmed or replaced"
+                    : "Expires " +
+                      new Date(r.expires_at).toLocaleDateString() +
+                      " · " +
+                      r.days_left +
+                      " days left"}
+                </p>
+                <a
+                  href={
+                    r.url || "https://www.youtube.com/watch?v=" + r.youtube_id
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Inspect original source ↗
+                </a>
+                {canPublish(ws.role) && (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      void reconfirm(r);
+                    }}
+                  >
+                    <label className="check">
+                      <input type="checkbox" required />
+                      {r.entity === "video"
+                        ? "I checked that the video still plays and is still relevant."
+                        : "I checked that the official source still says this."}
+                    </label>
+                    <button disabled={busy}>Reconfirm</button>
                   </form>
                 )}
               </article>

@@ -8,6 +8,7 @@ export type Workspace = {
   events: Row[];
   checks: Row[];
   role: string;
+  window_days: number;
 };
 export type Send = (
   path: string,

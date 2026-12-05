@@ -18,13 +18,16 @@ import {
   putService,
   submitVideo,
   importVersion,
+  reconfirm,
+  reviewWindowDays,
 } from "./content.js";
 import { principals, authorize, internal } from "./security.js";
 import { answer, aiCall } from "./rag.js";
-import { pageSchema, Problem } from "./validation.js";
+import { pageSchema, Problem, reconfirmSchema } from "./validation.js";
 import { contract } from "./contract.js";
 
 export function createApp(tx: Transaction, postgres = false) {
+  reviewWindowDays(); // Reject a bad REVIEW_WINDOW_DAYS at startup, not on a request.
   const app = express();
   app.disable("x-powered-by");
   const users = principals(),
@@ -221,7 +224,11 @@ export function createApp(tx: Transaction, postgres = false) {
     res.type("audio/mpeg").send(await aiCall("/speak", payload, true));
   });
   api.get("/admin/workspace", async (_req, res) =>
-    out(res, { ...(await tx(workspace)), role: res.locals.role }),
+    out(res, {
+      ...(await tx(workspace)),
+      role: res.locals.role,
+      window_days: reviewWindowDays(),
+    }),
   );
   api.post("/admin/services", admin, async (req, res) =>
     out(res, await tx((q) => putService(q, req.body, res.locals.actor), true)),
@@ -276,6 +283,16 @@ export function createApp(tx: Transaction, postgres = false) {
       await tx(
         (q) =>
           review(q, p.entity, p.id, p.action, res.locals.actor, p.available),
+        true,
+      ),
+    );
+  });
+  api.post("/admin/reconfirm", publish, async (req, res) => {
+    const p = reconfirmSchema.parse(req.body);
+    out(
+      res,
+      await tx(
+        (q) => reconfirm(q, p.entity, p.id, res.locals.actor, p.available),
         true,
       ),
     );

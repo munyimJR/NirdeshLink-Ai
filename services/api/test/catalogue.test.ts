@@ -7,6 +7,7 @@ import { createApp } from "../src/app.js";
 import { contract } from "../src/contract.js";
 import { redact } from "../src/redact.js";
 import { expand, terms } from "../src/rag.js";
+import { reviewWindowDays } from "../src/content.js";
 
 test("public discovery and the complete editorial lifecycle", async (t) => {
   const keys = Object.fromEntries(
@@ -225,6 +226,164 @@ test("public operations are documented", () => {
     ],
   );
   assert.ok(c.paths["/admin/review"].post.security);
+  assert.ok(c.paths["/admin/reconfirm"].post.security);
+});
+test("the review window is configurable and validated", () => {
+  const saved = process.env.REVIEW_WINDOW_DAYS;
+  try {
+    delete process.env.REVIEW_WINDOW_DAYS;
+    assert.equal(reviewWindowDays(), 90);
+    process.env.REVIEW_WINDOW_DAYS = "30";
+    assert.equal(reviewWindowDays(), 30);
+    for (const bad of ["0", "-5", "abc", "1.5", "400"]) {
+      process.env.REVIEW_WINDOW_DAYS = bad;
+      assert.throws(() => reviewWindowDays(), /REVIEW_WINDOW_DAYS/, bad);
+    }
+  } finally {
+    if (saved === undefined) delete process.env.REVIEW_WINDOW_DAYS;
+    else process.env.REVIEW_WINDOW_DAYS = saved;
+  }
+});
+test("published guides and videos can be reconfirmed before they expire", async (t) => {
+  const keys = Object.fromEntries(
+    ["admin", "editor", "reviewer"].map((r) => [
+      r,
+      randomBytes(32).toString("hex"),
+    ]),
+  );
+  for (const [r, key] of Object.entries(keys))
+    process.env[r.toUpperCase() + "_KEY"] = key;
+  const db = await openDatabase(":memory:", "");
+  const server = createApp(db.tx).listen(0, "127.0.0.1");
+  await new Promise<void>((resolve) => server.once("listening", resolve));
+  t.after(async () => {
+    delete process.env.REVIEW_WINDOW_DAYS;
+    await new Promise<void>((r) => server.close(() => r()));
+    await db.close();
+  });
+  const origin = "http://127.0.0.1:" + (server.address() as AddressInfo).port;
+  const call = async (path: string, role?: string, body?: unknown) => {
+    const res = await fetch(origin + path, {
+      method: body === undefined ? "GET" : "POST",
+      headers: {
+        ...(role ? { Authorization: "Bearer " + keys[role] } : {}),
+        "Content-Type": "application/json",
+      },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    return { status: res.status, ...(await res.json()) };
+  };
+  const api = "/api/v1/",
+    admin = api + "admin/";
+  const source = (
+    await call(admin + "sources", "admin", {
+      service: "passport",
+      title: "Test source",
+      authority: "Test authority",
+      url: "https://epassport.gov.bd/onboarding",
+      kind: "html",
+    })
+  ).data.id;
+  const document = {
+    source_id: source,
+    body_en: "Sample reviewed text for tests.",
+    body_bn: "পরীক্ষার জন্য পর্যালোচিত লেখা।",
+    section: "steps",
+  };
+  const guides = api + "services/passport/guides";
+  const reconfirm = (body: unknown, role = "reviewer") =>
+    call(admin + "reconfirm", role, body);
+  const doc = (await call(admin + "documents", "editor", document)).data.id;
+  // A pending submission is not published, so it cannot be renewed.
+  assert.equal((await reconfirm({ entity: "document", id: doc })).status, 409);
+  await call(admin + "review", "reviewer", {
+    entity: "document",
+    id: doc,
+    action: "approved",
+  });
+  assert.equal((await call(guides)).data.length, 1);
+  const workspace = (await call(admin + "workspace", "editor")).data;
+  assert.equal(workspace.window_days, 90);
+  // Ten days old is public under the default window, hidden under a week.
+  await db.tx(
+    (q) =>
+      q("UPDATE versions SET reviewed_at=? WHERE id=?", [
+        new Date(Date.now() - 10 * 86400000).toISOString(),
+        doc,
+      ]),
+    true,
+  );
+  assert.equal((await call(guides)).data.length, 1);
+  process.env.REVIEW_WINDOW_DAYS = "7";
+  assert.equal((await call(admin + "workspace", "editor")).data.window_days, 7);
+  assert.deepEqual((await call(guides)).data, []);
+  // Only publishers may renew, and only a published record.
+  assert.equal(
+    (await reconfirm({ entity: "document", id: doc }, "editor")).status,
+    403,
+  );
+  assert.equal(
+    (
+      await reconfirm({
+        entity: "document",
+        id: "00000000-0000-4000-8000-000000000000",
+      })
+    ).status,
+    404,
+  );
+  const renewed = await reconfirm({ entity: "document", id: doc });
+  assert.equal(renewed.status, 200);
+  assert.equal((await call(guides)).data.length, 1);
+  assert.equal((await call(guides)).data[0].body_en, document.body_en);
+  const events = (await call(admin + "workspace", "editor")).data.events;
+  assert.ok(
+    events.some((e: any) => e.target === doc && e.action === "reconfirmed"),
+  );
+  // A superseded version cannot be renewed.
+  const next = (
+    await call(admin + "documents", "editor", {
+      ...document,
+      body_en: "Newer reviewed test text.",
+    })
+  ).data.id;
+  await call(admin + "review", "reviewer", {
+    entity: "document",
+    id: next,
+    action: "approved",
+  });
+  assert.equal((await reconfirm({ entity: "document", id: doc })).status, 409);
+  // Videos are visible only while their playback check is recent.
+  delete process.env.REVIEW_WINDOW_DAYS;
+  const video = (
+    await call(admin + "videos", "editor", {
+      service: "passport",
+      youtube_id: "TESTvideo01",
+      title: "Test",
+      channel: "Test",
+      topic: "test",
+      classification: "independent",
+      language: "bn",
+    })
+  ).data.id;
+  await call(admin + "review", "reviewer", {
+    entity: "video",
+    id: video,
+    action: "approved",
+    available: true,
+  });
+  assert.equal((await call(api + "videos")).data.length, 1);
+  await db.tx(
+    (q) =>
+      q("UPDATE videos SET checked_at='2000-01-01' WHERE id=?", [video]),
+    true,
+  );
+  assert.equal((await call(api + "videos")).data.length, 0);
+  assert.equal((await reconfirm({ entity: "video", id: video })).status, 422);
+  assert.equal(
+    (await reconfirm({ entity: "video", id: video, available: true })).status,
+    200,
+  );
+  assert.equal((await call(api + "videos")).data.length, 1);
 });
 test("sensitive numbers and codes are redacted from questions", () => {
   for (const [input, secret] of [
