@@ -126,6 +126,7 @@ For a physical phone, point API_BASE_URL at a reachable HTTPS gateway. The local
 | INTERNAL_KEY | Same 32+ character secret on the API, monitor and private AI service. |
 | DATABASE_URL | PostgreSQL/Supabase connection for deployment. Local development defaults to SQLite in database/local.sqlite. |
 | AI_URL, GATEWAY_URL, CORS_ORIGINS | Private inference URL, monitor gateway and allowed browser origins. |
+| TRUST_PROXY | Number of reverse proxies in front of the gateway, for example `1`, or a list of proxy addresses. Rate limits then count each guest by their own address. Leave it empty without a proxy and never set `true`. Docker Compose defaults it to `1`. |
 | PROVIDER_BASE_URL, PROVIDER_API_KEY, LLM_MODEL | Hosted or self-hosted OpenAI-compatible inference. A localhost model can operate without an API key. |
 | LLM_ANSWER_MODE | `extractive` asks the model to select reviewed wording. The general generation path checks each claim's passage ID and supporting quotation. |
 | EMBEDDING_MODEL, E5_MODEL_DIR | PostgreSQL semantic index model identifier and optional local E5 directory. Set the same identifier for gateway and monitor. Without E5_MODEL_DIR the adapter uses the configured embeddings API. |

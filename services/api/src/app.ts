@@ -21,15 +21,18 @@ import {
   reconfirm,
   reviewWindowDays,
 } from "./content.js";
-import { principals, authorize, internal } from "./security.js";
+import { principals, authorize, internal, trustProxy } from "./security.js";
 import { answer, aiCall } from "./rag.js";
 import { pageSchema, Problem, reconfirmSchema } from "./validation.js";
 import { contract } from "./contract.js";
 
+// Requests per minute from one client address across the whole public API.
+export const publicRateLimit = 600;
 export function createApp(tx: Transaction, postgres = false) {
   reviewWindowDays(); // Reject a bad REVIEW_WINDOW_DAYS at startup, not on a request.
   const app = express();
   app.disable("x-powered-by");
+  app.set("trust proxy", trustProxy());
   const users = principals(),
     read = authorize(users, ["admin", "reviewer", "editor"]),
     edit = authorize(users, ["admin", "editor"]),
@@ -83,6 +86,9 @@ export function createApp(tx: Transaction, postgres = false) {
     });
   app.get("/health", (_req, res) => out(res, { status: "ok" }));
   app.get("/openapi.json", (_req, res) => res.json(contract()));
+  // Every public route shares this allowance, including the catalogue, guide,
+  // video and update reads that had none. Admin, AI and search add tighter ones.
+  app.use("/api/v1", limit(publicRateLimit));
   app.use("/api/v1/admin", limit(90), read);
   app.use("/internal", (req, _res, next) => {
     internal(req);

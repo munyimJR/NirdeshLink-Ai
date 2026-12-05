@@ -25,6 +25,24 @@ export function principals(): Principal[] {
   }
   return values;
 }
+// Reads TRUST_PROXY: how many reverse proxies sit in front of the gateway.
+// Express then takes the client address from X-Forwarded-For, which the rate
+// limits rely on. Without it every guest behind a proxy shares the proxy's
+// address and therefore one allowance. Use a hop count ("1") or a list of
+// proxy addresses ("loopback, 10.0.0.0/8"). "true" would believe any address a
+// client sends, so it is refused.
+export function trustProxy(
+  value = process.env.TRUST_PROXY,
+): number | string | false {
+  const setting = value?.trim();
+  if (!setting || /^false$/i.test(setting)) return false;
+  if (/^\d+$/.test(setting)) return Number(setting);
+  if (/^true$/i.test(setting))
+    throw Error(
+      "TRUST_PROXY must be a proxy count such as 1 or a list of proxy addresses, not true",
+    );
+  return setting;
+}
 export function same(a: string, b: string) {
   const hash = (s: string) => createHash("sha256").update(s).digest();
   return timingSafeEqual(hash(a), hash(b));

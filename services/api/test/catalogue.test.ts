@@ -3,11 +3,12 @@ import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import type { AddressInfo } from "node:net";
 import { openDatabase } from "../src/db.js";
-import { createApp } from "../src/app.js";
+import { createApp, publicRateLimit } from "../src/app.js";
 import { contract } from "../src/contract.js";
 import { redact } from "../src/redact.js";
 import { expand, terms } from "../src/rag.js";
 import { reviewWindowDays } from "../src/content.js";
+import { trustProxy } from "../src/security.js";
 
 test("public discovery and the complete editorial lifecycle", async (t) => {
   const keys = Object.fromEntries(
@@ -406,4 +407,90 @@ test("Banglish words also match Bangla and English passages", () => {
   const words = expand(terms("passport abedon kothay shuru korbo?"));
   for (const word of ["পাসপোর্ট", "আবেদন", "application", "start"])
     assert.ok(words.includes(word), word);
+});
+test("the proxy setting accepts a count or addresses but never true", () => {
+  const saved = process.env.TRUST_PROXY;
+  try {
+    delete process.env.TRUST_PROXY;
+    assert.equal(trustProxy(), false);
+    assert.equal(trustProxy(""), false);
+    assert.equal(trustProxy("false"), false);
+    assert.equal(trustProxy("1"), 1);
+    assert.equal(trustProxy(" 2 "), 2);
+    assert.equal(trustProxy("loopback, 10.0.0.0/8"), "loopback, 10.0.0.0/8");
+    assert.throws(() => trustProxy("true"), /TRUST_PROXY/);
+  } finally {
+    if (saved !== undefined) process.env.TRUST_PROXY = saved;
+  }
+});
+async function serve(setting?: string) {
+  if (setting === undefined) delete process.env.TRUST_PROXY;
+  else process.env.TRUST_PROXY = setting;
+  const db = await openDatabase(":memory:", "");
+  const server = createApp(db.tx).listen(0, "127.0.0.1");
+  await new Promise<void>((resolve) => server.once("listening", resolve));
+  return {
+    origin: "http://127.0.0.1:" + (server.address() as AddressInfo).port,
+    async close() {
+      await new Promise<void>((r) => server.close(() => r()));
+      await db.close();
+    },
+  };
+}
+test("clients behind a trusted proxy get their own rate limit", async (t) => {
+  const saved = process.env.TRUST_PROXY;
+  t.after(() => {
+    if (saved === undefined) delete process.env.TRUST_PROXY;
+    else process.env.TRUST_PROXY = saved;
+  });
+  const attempt = async (setting?: string) => {
+    const app = await serve(setting);
+    const ask = (client: string) =>
+      fetch(app.origin + "/api/v1/ai/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Forwarded-For": client,
+        },
+        body: "{}",
+      }).then((r) => r.status);
+    try {
+      // Assistant requests are limited to 24 a minute per client. An empty
+      // body is refused with 422 but still counts toward the limit.
+      for (let i = 0; i < 24; i++) await ask("203.0.113.1");
+      return [await ask("203.0.113.1"), await ask("203.0.113.2")];
+    } finally {
+      await app.close();
+    }
+  };
+  // Header ignored: every guest behind the proxy shares one allowance.
+  assert.deepEqual(await attempt(), [429, 429]);
+  // One trusted proxy: each forwarded address is counted on its own.
+  assert.deepEqual(await attempt("1"), [429, 422]);
+});
+test("every public route shares an overall rate limit", async (t) => {
+  const saved = process.env.TRUST_PROXY;
+  t.after(() => {
+    if (saved === undefined) delete process.env.TRUST_PROXY;
+    else process.env.TRUST_PROXY = saved;
+  });
+  const app = await serve();
+  t.after(() => app.close());
+  const get = (path: string) =>
+    fetch(app.origin + path).then(async (r) => {
+      await r.arrayBuffer();
+      return r.status;
+    });
+  for (let i = 0; i < publicRateLimit; i++)
+    assert.equal(await get("/api/v1/capabilities"), 200);
+  // The catalogue, guide, video and update reads had no limit before.
+  for (const path of [
+    "/api/v1/services",
+    "/api/v1/services/passport/guides",
+    "/api/v1/videos",
+    "/api/v1/updates",
+  ])
+    assert.equal(await get(path), 429, path);
+  // Health checks sit outside the public API.
+  assert.equal(await get("/health"), 200);
 });
